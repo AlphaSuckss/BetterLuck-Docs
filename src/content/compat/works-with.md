@@ -2,7 +2,7 @@
 title: "Works with"
 nav_title: "Works with"
 description: "Mods that work alongside Better Luck without special settings."
-order: 13
+order: 15
 ---
 These mods need nothing special. Most are tested in game with Better Luck; L_Ender's Cataclysm, The Twilight Forest,
 Ars Nouveau and Vanilla Backport were checked against their loot tables and code.

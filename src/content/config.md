@@ -36,7 +36,7 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether` |
 | `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
@@ -64,7 +64,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 | `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
 | `maxExtraRolls` | `64` | 0 to 1000 | Most extra rolls one loot roll can get, however high the luck. Keeps huge luck values (from commands or stacked effects) from rolling a table hundreds of times in one tick; a chest can't hold that much anyway. |
 | `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
-| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe", "irons_spellbooks:decrepit_key", "iceandfire:gorgon_head", "iceandfire:hydra_heart", "iceandfire:hydra_skull"]` |  | Items that extra rolls never add (each extra roll skips them). |
+| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe", "irons_spellbooks:decrepit_key", "iceandfire:gorgon_head", "iceandfire:hydra_heart", "iceandfire:hydra_skull", "aether:bronze_dungeon_key", "aether:silver_dungeon_key", "aether:gold_dungeon_key", "aether:life_shard"]` |  | Items that extra rolls never add (each extra roll skips them). |
 | `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
 
 ### `[loot.chests]`
@@ -356,6 +356,44 @@ Ice and Fire compat. Only does anything when Ice and Fire is installed. Its stru
 | `pixies` | `true` |  | Hitting a pixie makes it drop what it stole more often (normally 1 in 3). |
 | `rollPerLuck` | `0.03` | 0.0 to 1.0 | For the troll, hippocampus, cockatrice egg and pixie rolls: chance per luck point that a miss counts as a hit. Bad luck makes a hit count as a miss instead. |
 | `rollMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
+
+### `[exdeorum]`
+
+Ex Deorum compat. Only does anything when Ex Deorum is installed. Only players count: mechanical sieves and hammers, and fake players such as deployers, get no luck. Luck adds to Fortune, never replaces it.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `sieving` | `true` |  | Sieving by hand: each result may be rolled a second time, like a Fortune level on the mesh does. |
+| `sievePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point of a second roll of each sieve result (one Fortune level on a mesh is 0.3). |
+| `sieveMax` | `0.3` | 0.0 to 1.0 | Highest second roll chance. |
+| `hammering` | `true` |  | Hammering: a chance of one more of the hammer's result. |
+| `hammerPerLuck` | `0.02` | 0.0 to 1.0 | Chance per luck point of one more result from a hammered block. |
+| `hammerMax` | `0.2` | 0.0 to 1.0 | Highest chance. |
+| `crooking` | `true` |  | Crooking leaves: the chances of silkworms, string and the other crook drops go up. |
+| `crookPerLuck` | `0.05` | 0.0 to 10.0 | How much more likely each crook drop gets per luck point (0.05 = 5% more likely). |
+| `crookMax` | `0.5` | 0.0 to 10.0 | Most luck can add (0.5 = half again as likely). |
+
+### `[aether]`
+
+The Aether compat. Only does anything when The Aether is installed. Its dungeon chests get chest luck, its bosses count as bosses, and its dungeon keys and Life Shards are on the item blacklist.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `holystone` | `true` |  | Holystone tools and weapons: luck may give another try at the ambrosium shard they sometimes drop. |
+| `ambrosiumPerLuck` | `0.1` | 0.0 to 1.0 | Chance per luck point of another ambrosium try (1.0 = always, which doubles the chance). |
+| `ambrosiumMax` | `1.0` | 0.0 to 1.0 | Highest chance. |
+| `candyCane` | `true` |  | The Candy Cane Sword drops a candy cane more often (normally 1 in 2). |
+| `pigSlayer` | `true` |  | The Pig Slayer doubles pig drops more often (normally 1 in 4). |
+| `rollPerLuck` | `0.03` | 0.0 to 1.0 | For the Candy Cane Sword and Pig Slayer rolls: chance per luck point that a miss counts as a hit. Bad luck makes a hit count as a miss instead. |
+| `rollMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
+| `sheepuffWool` | `true` |  | Shearing a Sheepuff with shears: luck may roll the wool count twice and keep the better roll (bad luck keeps the worse). |
+| `woolPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of the second roll. |
+| `woolMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+| `goldenAmber` | `true` |  | Stripping Golden Oak with an axe: luck may give a second roll of golden amber. |
+| `amberPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of the second roll. |
+| `amberMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
 
 ### `[debug]`
 
