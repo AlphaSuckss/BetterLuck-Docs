@@ -149,7 +149,9 @@ Luck can raise one enchantment on enchanted loot by a level.
 | `enabled` | `false` |  | Apply to all enchanted loot (Locks Reforged loot has its own switch below). |
 | `chancePerLuck` | `0.02` | 0.0 to 1.0 | Chance per luck point for each enchanted item. |
 | `maxChance` | `0.25` | 0.0 to 1.0 | Highest chance. |
-| `allowAboveMaxLevel` | `false` |  | Allow going past an enchantment's normal max level. |
+| `overMax` | `true` |  | A separate roll: luck may take an enchantment that is at its max level one level past it (Sharpness V to VI). Never more than one past, and never curses or one-level enchantments like Mending. Also used for Locks Reforged loot. |
+| `overMaxChancePerLuck` | `0.01` | 0.0 to 1.0 | Chance per luck point of going one level past the max. |
+| `overMaxChanceMax` | `0.1` | 0.0 to 1.0 | Highest chance of going one level past the max. |
 
 ### `[overgeared]`
 
@@ -224,7 +226,9 @@ Enchanting table: luck may raise one enchantment on the item you just enchanted 
 | `enabled` | `true` |  | Turn this section on or off. |
 | `upgradeChancePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point. |
 | `upgradeChanceMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
-| `allowAboveMaxLevel` | `false` |  | Allow going past an enchantment's normal max level. |
+| `overMax` | `true` |  | A separate roll: luck may take an enchantment that came out at its max level one level past it (Sharpness V to VI). Never more than one past, and never curses or one-level enchantments like Mending. |
+| `overMaxChancePerLuck` | `0.01` | 0.0 to 1.0 | Chance per luck point of going one level past the max. |
+| `overMaxChanceMax` | `0.1` | 0.0 to 1.0 | Highest chance of going one level past the max. |
 
 ### `[archaeology]`
 
