@@ -9,7 +9,7 @@ you'd normally get.
 | Loot | Default |
 |---|---|
 | Chests, barrels and other containers | 1 extra roll per luck point |
-| Mobs killed by a player | a 10% chance of an extra roll for every 2 luck |
+| Mobs killed by a player | a 10% chance of an extra roll for every 2 luck; bosses never get extra unstackable drops |
 | Ores mined with Fortune | a 60% chance of an extra roll per luck point, sometimes (10/20/30% at Fortune I/II/III); never with Silk Touch |
 | Fishing | off by default, since vanilla luck already helps fishing |
 | Quest rewards rolled from a loot table with your luck | 1 extra roll for every 2 luck, 25% each |
@@ -31,6 +31,8 @@ somewhere else:
 - ShellBound for Airship's barrels
 - Structory
 - the King's Tribute bag from Kings & Monsters
+- most of The Twilight Forest's structure chests and barrels (hollow hills, labyrinth, Dark Tower, stronghold, Aurora
+  Palace, troll caves and more)
 
 Decorated pots and suspicious sand and gravel in those mods are left alone. A pot only holds one item, so extra rolls
 would be lost, and brushing has its own bonus: see [Archaeology](/features/archaeology).
@@ -43,6 +45,15 @@ Spires, whatever loot table they throw out.
 
 Extra rolls never add trial keys or ominous trial keys, so you can't open more vaults than usual. The rewards land on
 the spawner like normal, so in multiplayer whoever picks them up gets them.
+
+## Bosses
+
+Bosses are the mobs in the shared `c:bosses` tag: the Wither, L_Ender's Cataclysm's and The Twilight Forest's bosses,
+and other mods' that use the tag. A boss kill still gets extra rolls of stackable drops like ingots, scales and
+materials, but never a second copy of an unstackable one: a boss weapon, scepter, egg or music disc. That keeps a
+boss's one-of-a-kind drop one of a kind. `bossUnstackables` in `[loot.entities]` turns it back on.
+
+## Quest rewards
 
 Quest rewards are their own loot type, `quests`. Right now that's
 [Kingdoms: Villager Retaliation](/compat/villager-retaliation).
@@ -75,7 +86,8 @@ values from commands can't roll a table hundreds of times at once.
 ## Blacklists
 
 - **`blacklistedItems`**: items that extra rolls never add. Maps and exploration scrolls are on it by default, since
-  extra copies of them are pointless.
+  extra copies of them are pointless, and so are The Twilight Forest's Tower Key, Lamp of Cinders and Mazebreaker
+  Pickaxe, which are each placed once in their vault or key chest.
 - **`blacklistedLootTables`**: loot tables that never get extra rolls, as regular expressions. `"^mvs:.*"` skips every
   table in the `mvs` namespace.
 

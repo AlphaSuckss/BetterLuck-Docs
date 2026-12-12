@@ -64,7 +64,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 | `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
 | `maxExtraRolls` | `64` | 0 to 1000 | Most extra rolls one loot roll can get, however high the luck. Keeps huge luck values (from commands or stacked effects) from rolling a table hundreds of times in one tick; a chest can't hold that much anyway. |
 | `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
-| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass"]` |  | Items that extra rolls never add (each extra roll skips them). |
+| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe"]` |  | Items that extra rolls never add (each extra roll skips them). |
 | `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
 
 ### `[loot.chests]`
@@ -90,6 +90,7 @@ Mob drops when a player gets the kill.
 | `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
 | `rollChance` | `0.1` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `10` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+| `bossUnstackables` | `false` |  | Let extra rolls on boss kills (mobs in the c:bosses tag) add unstackable items: weapons, trophies, eggs, music discs. Off by default so a boss's one-of-a-kind drop can't be doubled; stackable drops like ingots and materials still get extra. |
 
 ### `[loot.fortune]`
 

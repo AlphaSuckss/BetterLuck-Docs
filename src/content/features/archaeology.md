@@ -17,6 +17,9 @@ It works with mods that add brushable blocks or archaeology loot, as long as the
 includes Better Archeology, Wan's Ancient Beasts (its archaeology enchantment still adds its own luck) and Sweety's
 Archaeology.
 
+A bonus find is never a second copy of an unstackable find. Some structures hide a one-of-a-kind item in a block whose
+table holds only that item, such as the necklace in L_Ender's Cataclysm's Cursed Pyramid, and luck doesn't double it.
+
 With Lootr, each player brushes their own copy of a suspicious block. Each player's find can come with its own bonus
 find.
 

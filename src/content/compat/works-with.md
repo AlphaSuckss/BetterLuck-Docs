@@ -4,7 +4,8 @@ nav_title: "Works with"
 description: "Mods that work alongside Better Luck without special settings."
 order: 9
 ---
-These mods need nothing special. They're tested with Better Luck.
+These mods need nothing special. Most are tested in game with Better Luck; L_Ender's Cataclysm and The Twilight Forest
+were checked against their loot tables and code.
 
 ## Apotheosis
 
@@ -14,6 +15,19 @@ Extra loot rolls go through Apotheosis too, so extra gear from chests can come o
 
 Lootr gives each player their own copy of a chest. Each copy gets that player's extra rolls. Lootr's suspicious
 sand and gravel work too: each player's find can come with a [bonus find](/features/archaeology).
+
+## L_Ender's Cataclysm
+
+Its structure chests (Acropolis, Frosted Prison and the rest), boss and mob drops, and Cursed Pyramid brushing all get
+luck. Bosses don't get extra copies of their unique drops, and the pyramid's necklace isn't doubled by a
+[bonus find](/features/archaeology).
+
+## The Twilight Forest
+
+Its structure chests and barrels get chest luck, including the many it keeps outside a `chests/` folder. Its bosses'
+drop chests get the mob drop extra rolls, without extra unique drops such as scepters, bows or the Minoshroom axe.
+Extra rolls never add a Tower Key, Lamp of Cinders or Mazebreaker Pickaxe, and hitting a Death Tome (which drops loot
+on every hit) doesn't count as a kill.
 
 ## Tide, Aquaculture and Fishing Real
 
