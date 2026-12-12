@@ -30,7 +30,9 @@ With `negativeLuckPenalties` on (the default), bad luck works against you in the
 - narrower forging zones, and a chance of a lower forged or looted quality in Overgeared;
 - a higher break chance in Overgeared, and double lock pick wear in Locks Reforged;
 - rarer shinies in Cobblemon;
-- smaller cutting board bonuses in Farmer's Delight.
+- smaller cutting board bonuses in Farmer's Delight;
+- higher villager prices;
+- lower spell levels on Iron's Spells scrolls from loot, and less relic luck when rerolling a relic.
 
 Bad luck never takes loot away: below zero, loot is just normal. Turn `negativeLuckPenalties` off and bad luck does
 nothing at all.

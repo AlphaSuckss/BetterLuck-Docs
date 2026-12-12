@@ -33,6 +33,11 @@ somewhere else:
 - the King's Tribute bag from Kings & Monsters
 - most of The Twilight Forest's structure chests and barrels (hollow hills, labyrinth, Dark Tower, stronghold, Aurora
   Palace, troll caves and more)
+- any mod's tables in a `barrels/` folder, such as Vanilla Backport's Abandoned Camp barrels
+
+Some mods add their own loot to vanilla chests by rolling a second table on top, as Iron's Spells and Artifacts do.
+That added loot comes again with each of the chest's extra rolls, so it grows with your luck too. Iron's added tables
+don't also get extra rolls of their own, so its loot doesn't grow twice as fast as everything else.
 
 Decorated pots and suspicious sand and gravel in those mods are left alone. A pot only holds one item, so extra rolls
 would be lost, and brushing has its own bonus: see [Archaeology](/features/archaeology).

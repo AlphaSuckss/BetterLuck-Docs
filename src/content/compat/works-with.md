@@ -2,10 +2,10 @@
 title: "Works with"
 nav_title: "Works with"
 description: "Mods that work alongside Better Luck without special settings."
-order: 9
+order: 11
 ---
-These mods need nothing special. Most are tested in game with Better Luck; L_Ender's Cataclysm and The Twilight Forest
-were checked against their loot tables and code.
+These mods need nothing special. Most are tested in game with Better Luck; L_Ender's Cataclysm, The Twilight Forest,
+Ars Nouveau and Vanilla Backport were checked against their loot tables and code.
 
 ## Apotheosis
 
@@ -28,6 +28,22 @@ Its structure chests and barrels get chest luck, including the many it keeps out
 drop chests get the mob drop extra rolls, without extra unique drops such as scepters, bows or the Minoshroom axe.
 Extra rolls never add a Tower Key, Lamp of Cinders or Mazebreaker Pickaxe, and hitting a Death Tome (which drops loot
 on every hit) doesn't count as a kill.
+
+## Artifacts
+
+The artifacts it adds to chests come again with each of the chest's extra rolls. Its Lucky Scarf and Superstitious
+Hat add Fortune and Looting levels, which the game applies as usual. Mimics are ordinary mobs, so their drops get the
+mob drop extra rolls. Its Villager Hat stacks with the [villager discount](/features/villager-trades).
+
+## Ars Nouveau
+
+Spell kills count as your kills, so mob drops get luck as usual. The loot it adds to dungeon chests grows with their
+extra rolls, and the Wilden Chimera counts as a boss. Its Drygmy and Alakarkinos farms run without a player, so luck
+doesn't apply to them.
+
+## Vanilla Backport
+
+Its Abandoned Camp chests and barrels get chest luck.
 
 ## Tide, Aquaculture and Fishing Real
 

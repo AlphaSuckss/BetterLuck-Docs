@@ -1,7 +1,7 @@
 ---
 title: "Luck display"
 description: "Your luck shown on screen, and how to move it or turn it off."
-order: 4
+order: 5
 ---
 Your current luck is shown next to the hotbar:
 

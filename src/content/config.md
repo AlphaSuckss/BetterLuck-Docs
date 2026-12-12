@@ -36,8 +36,8 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation` |
-| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics` |
+| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
 changing it. On a server, change it on the server; the Overgeared forging-zone hook runs on each player's game, so
@@ -64,7 +64,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 | `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
 | `maxExtraRolls` | `64` | 0 to 1000 | Most extra rolls one loot roll can get, however high the luck. Keeps huge luck values (from commands or stacked effects) from rolling a table hundreds of times in one tick; a chest can't hold that much anyway. |
 | `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
-| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe"]` |  | Items that extra rolls never add (each extra roll skips them). |
+| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe", "irons_spellbooks:decrepit_key"]` |  | Items that extra rolls never add (each extra roll skips them). |
 | `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
 
 ### `[loot.chests]`
@@ -278,6 +278,36 @@ Bountiful compat. Only does anything when Bountiful is installed. Bounties are m
 | `enabled` | `true` |  | Turn this section on or off. |
 | `rewardBonusPerLuck` | `0.05` | 0.0 to 10.0 | Extra item rewards per luck point, as a share of the reward (0.05 = 5% more). |
 | `rewardBonusMax` | `0.5` | 0.0 to 10.0 | Most extra (0.5 = up to 50% more items). |
+
+### `[relics]`
+
+Relics compat. Only does anything when Relics is installed. Rerolling a relic's ability stats uses the relic's own relic luck (0-100); for that reroll your luck counts as extra relic luck.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `relicLuckPerLuck` | `2.0` | 0.0 to 100.0 | Relic luck added per luck point while rerolling. |
+| `relicLuckMax` | `20.0` | 0.0 to 100.0 | Most relic luck your luck can add. |
+
+### `[villagers]`
+
+Villager trades. Luck takes a share off each trade's price while you trade, like a smaller Hero of the Village. Bad luck raises prices when negativeLuckPenalties is on. Wandering traders have no per-player prices, so they aren't affected.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `discountPerLuck` | `0.02` | 0.0 to 1.0 | Discount per luck point, as a share of the price (0.02 = 2%). |
+| `discountMax` | `0.2` | 0.0 to 1.0 | Most discount (0.2 = 20%). |
+
+### `[ironsspellbooks]`
+
+Iron's Spells 'n Spellbooks compat. Only does anything when it is installed. Scrolls from loot (and spellbooks or weapons that come with a spell) roll a quality from 0 to 1 that sets the spell's level; luck raises it.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `spellQualityPerLuck` | `0.02` | 0.0 to 1.0 | Quality added per luck point (0.02 = +2%). Never goes past the spell's max level. |
+| `spellQualityMax` | `0.2` | 0.0 to 1.0 | Most quality luck can add (0.2 = +20%). |
 
 ### `[debug]`
 
