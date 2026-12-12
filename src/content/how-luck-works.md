@@ -32,7 +32,10 @@ With `negativeLuckPenalties` on (the default), bad luck works against you in the
 - rarer shinies in Cobblemon;
 - smaller cutting board bonuses in Farmer's Delight;
 - higher villager prices;
-- lower spell levels on Iron's Spells scrolls from loot, and less relic luck when rerolling a relic.
+- lower spell levels on Iron's Spells scrolls from loot, and less relic luck when rerolling a relic;
+- lower engraving rarities and more curses, worse learning rolls, lower skill and summon chances and weaker Praying
+  Path spirits in Tensura;
+- troll weapons, hippocampus taming, cockatrice eggs and pixie drops turning from a hit into a miss in Ice and Fire.
 
 Bad luck never takes loot away: below zero, loot is just normal. Turn `negativeLuckPenalties` off and bad luck does
 nothing at all.

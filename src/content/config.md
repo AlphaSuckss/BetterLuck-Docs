@@ -36,7 +36,7 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire` |
 | `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
@@ -64,7 +64,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 | `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
 | `maxExtraRolls` | `64` | 0 to 1000 | Most extra rolls one loot roll can get, however high the luck. Keeps huge luck values (from commands or stacked effects) from rolling a table hundreds of times in one tick; a chest can't hold that much anyway. |
 | `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
-| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe", "irons_spellbooks:decrepit_key"]` |  | Items that extra rolls never add (each extra roll skips them). |
+| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass", "twilightforest:tower_key", "twilightforest:lamp_of_cinders", "twilightforest:mazebreaker_pickaxe", "irons_spellbooks:decrepit_key", "iceandfire:gorgon_head", "iceandfire:hydra_heart", "iceandfire:hydra_skull"]` |  | Items that extra rolls never add (each extra roll skips them). |
 | `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
 
 ### `[loot.chests]`
@@ -308,6 +308,54 @@ Iron's Spells 'n Spellbooks compat. Only does anything when it is installed. Scr
 | `enabled` | `true` |  | Turn this section on or off. |
 | `spellQualityPerLuck` | `0.02` | 0.0 to 1.0 | Quality added per luck point (0.02 = +2%). Never goes past the spell's max level. |
 | `spellQualityMax` | `0.2` | 0.0 to 1.0 | Most quality luck can add (0.2 = +20%). |
+
+### `[tensura]`
+
+Tensura: Reincarnated compat. Only does anything when Tensura is installed. Each part uses the luck of the player doing it; bad luck works against them when negativeLuckPenalties is on.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `engravings` | `true` |  | Engravings your gear gains from EP: luck may raise the engraving's rarity a step and lowers the curse chance. |
+| `engravingUpgradePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that a new engraving's rarity goes up a step (common > uncommon > rare > epic). |
+| `engravingUpgradeMax` | `0.3` | 0.0 to 1.0 | Highest rarity upgrade chance. |
+| `curseReductionPerLuck` | `0.05` | 0.0 to 1.0 | Share of the curse chance that luck takes away per luck point (0.05 = 5% of it). |
+| `curseReductionMax` | `0.5` | 0.0 to 1.0 | Most of the curse chance luck can take away (0.5 = half). |
+| `skillChances` | `true` |  | Skill chances: gaining a skill by predation (Predator, Gluttony) and copying one (Great Sage, Pride). |
+| `skillChancePerLuck` | `1.0` | 0.0 to 100.0 | Percentage points added to those chances per luck point. |
+| `skillChanceMax` | `10.0` | 0.0 to 100.0 | Most percentage points luck can add. |
+| `learning` | `true` |  | Learning: luck may roll learning progress twice and keep the better roll, and lowers the chance of the penalty after a failed attempt. |
+| `learningPerLuck` | `0.05` | 0.0 to 1.0 | Per luck point: the chance of the better-of-two roll, and the share of the penalty chance taken away. |
+| `learningMax` | `0.5` | 0.0 to 1.0 | Highest value of both. |
+| `summoning` | `true` |  | Summoning: Summon Daemon brings greater and arch daemons more often, Summon Otherworlder fails less. |
+| `summonPerLuck` | `1.0` | 0.0 to 100.0 | Percentage points per luck point, added to the greater and arch daemon chances and taken off the otherworlder fail chance. |
+| `summonMax` | `10.0` | 0.0 to 100.0 | Most percentage points luck can move. |
+| `reincarnation` | `true` |  | Reincarnation: luck adds to the chance of a bonus unique skill. |
+| `bonusUniquePerLuck` | `2.0` | 0.0 to 100.0 | Percentage points added to the bonus unique skill chance per luck point. |
+| `bonusUniqueMax` | `20.0` | 0.0 to 100.0 | Most percentage points luck can add. |
+| `prayingPath` | `true` |  | Praying Path: luck makes higher elemental spirit levels likelier. |
+| `spiritRollPerLuck` | `0.02` | 0.0 to 1.0 | Per luck point, how much the spirit roll is lowered (0.02 = 2%); a lower roll means a higher spirit. |
+| `spiritRollMax` | `0.2` | 0.0 to 1.0 | Most the roll can be lowered. |
+| `luckyCrits` | `false` |  | Luck adds to the critical hit chance from ManasCore (which Tensura uses). Off by default: it changes all combat, not just Tensura's. Works with any mod built on ManasCore. |
+| `critChancePerLuck` | `0.01` | 0.0 to 1.0 | Critical hit chance added per luck point (0.01 = +1%). |
+| `critChanceMax` | `0.1` | 0.0 to 1.0 | Most crit chance luck can add. |
+
+### `[iceandfire]`
+
+Ice and Fire compat. Only does anything when Ice and Fire is installed. Its structure chests (in its chest/ folder) get chest luck through the loot rules.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `dragonHarvest` | `true` |  | Harvesting a dead dragon: luck may give a second drop. Never a second egg or other unstackable item. |
+| `dragonHarvestPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of a second drop from each harvest. |
+| `dragonHarvestMax` | `0.5` | 0.0 to 1.0 | Highest second drop chance. |
+| `trollWeapon` | `true` |  | A troll you kill drops its weapon more often (normally 1 in 3). |
+| `hippocampusTaming` | `true` |  | Taming a hippocampus with kelp works more often (normally 1 in 3). |
+| `cockatriceEggs` | `true` |  | A rotten egg you throw hatches a cockatrice more often (normally 1 in 4). |
+| `pixies` | `true` |  | Hitting a pixie makes it drop what it stole more often (normally 1 in 3). |
+| `rollPerLuck` | `0.03` | 0.0 to 1.0 | For the troll, hippocampus, cockatrice egg and pixie rolls: chance per luck point that a miss counts as a hit. Bad luck makes a hit count as a miss instead. |
+| `rollMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
 
 ### `[debug]`
 
