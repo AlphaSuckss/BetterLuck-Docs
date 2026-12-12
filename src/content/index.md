@@ -18,14 +18,16 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
 
 - **More loot.** Chests, mob drops, Fortune ore drops and, if you turn it on, fishing get extra rolls of their loot
   table. See [Extra loot](/features/loot).
+- **Bonus archaeology finds.** Brushing may turn up a second find. See [Archaeology](/features/archaeology).
 - **Better enchanting.** At the enchanting table, luck may raise one of the new enchantments by a level. See
   [Enchanting table](/features/enchanting).
 - **Your luck on screen,** next to the hotbar. See [Luck display](/features/luck-display).
 - **Luck in other mods:** [Overgeared](/compat/overgeared), [Locks Reforged](/compat/locks-reforged),
   [MineVegas Casino](/compat/minevegas-casino), [Cobblemon](/compat/cobblemon),
-  [Farmer's Delight](/compat/farmers-delight), [Bountiful](/compat/bountiful) and
-  [Curios and Accessories](/compat/curios-and-accessories). It also [works with](/compat/works-with) Apotheosis,
-  Lootr and the fishing mods.
+  [Farmer's Delight](/compat/farmers-delight), [Bountiful](/compat/bountiful),
+  [Curios and Accessories](/compat/curios-and-accessories) and
+  [Kingdoms: Villager Retaliation](/compat/villager-retaliation). It also [works with](/compat/works-with)
+  Apotheosis, Lootr, the fishing mods, archaeology mods and many structure mods.
 
 Bad luck works against you in the mod features. It never takes loot away. See [How luck works](/how-luck-works).
 

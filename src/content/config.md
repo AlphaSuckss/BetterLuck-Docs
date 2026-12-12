@@ -90,6 +90,18 @@ Fishing catches. Vanilla luck already improves fishing, so this is off by defaul
 | `rollChance` | `0.25` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `4` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
 
+### `[loot.quests]`
+
+Quest rewards that mods roll from loot tables with your luck, such as Kingdoms: Villager Retaliation's.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.25` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
 ### `[loot.enchantUpgrade]`
 
 Luck can raise one enchantment on enchanted loot by a level.
@@ -168,6 +180,16 @@ Enchanting table: luck may raise one enchantment on the item you just enchanted 
 | `upgradeChancePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point. |
 | `upgradeChanceMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
 | `allowAboveMaxLevel` | `false` |  | Allow going past an enchantment's normal max level. |
+
+### `[archaeology]`
+
+Archaeology: when you finish brushing suspicious sand, gravel or a modded brushable block, luck may turn up a second find from the same loot table.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `bonusFindPerLuck` | `0.04` | 0.0 to 1.0 | Chance per luck point of a second find. |
+| `bonusFindMax` | `0.4` | 0.0 to 1.0 | Highest chance. |
 
 ### `[cobblemon]`
 

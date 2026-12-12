@@ -1,7 +1,7 @@
 ---
 title: "Enchanting table"
 description: "Luck may raise an enchantment you get at the enchanting table by a level."
-order: 2
+order: 3
 ---
 When you enchant something at an enchanting table, luck may raise one of its new enchantments by a level.
 

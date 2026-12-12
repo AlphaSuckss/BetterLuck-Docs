@@ -12,15 +12,35 @@ you'd normally get.
 | Mobs killed by a player | a 10% chance of an extra roll for every 2 luck |
 | Ores mined with Fortune | a 60% chance of an extra roll per luck point, sometimes (10/20/30% at Fortune I/II/III) |
 | Fishing | off by default, since vanilla luck already helps fishing |
+| Quest rewards rolled from a loot table with your luck | 1 extra roll for every 2 luck, 25% each |
 
 Your first luck point doesn't count (`luckOffset` is 1). So with luck 10, a dungeon chest gets 9 extra rolls.
 
 The fishing setting covers vanilla fishing, Aquaculture's lava and nether fishing, and Tide's bonus catches. If you
 turn it on, `fishingCountsLuckOfTheSea` decides whether Luck of the Sea levels count as luck too.
 
+## Which chests count
+
+Every loot table in a `chests/` folder counts, from any mod. So do structure mods that keep their chest tables
+somewhere else:
+
+- Moog's Temples Reimagined, Moog's Mineshafts Reimagined, Moog's Bountiful Structures and Moog's Voyager Structures
+- Sunken Spires
+- Luki's Crazy Chambers' boss rewards
+- ShellBound for Airship's barrels
+- Structory
+- the King's Tribute bag from Kings & Monsters
+
+Decorated pots, suspicious sand and gravel, and trial spawners in those mods are left alone. Brushing has its own
+bonus instead: see [Archaeology](/features/archaeology).
+
+Quest rewards are their own loot type, `quests`. Right now that's
+[Kingdoms: Villager Retaliation](/compat/villager-retaliation).
+
 ## How the numbers work
 
-Each loot type has its own settings in `[loot.chests]`, `[loot.entities]`, `[loot.fortune]` and `[loot.fishing]`:
+Each loot type has its own settings in `[loot.chests]`, `[loot.entities]`, `[loot.fortune]`, `[loot.fishing]` and
+`[loot.quests]`:
 
 - **`luckPerStep`**: luck points needed for each step.
 - **`rollsPerStep`**: extra rolls per step.
@@ -51,7 +71,7 @@ Extra rolls = (luck - `luckOffset`) / `luckPerStep`, rounded down, times `rollsP
 ## Datapacks
 
 Which tables each loot type covers is set by the loot modifier files in `data/betterluck/loot_modifiers/`. A datapack
-can replace them. This is the chests file:
+can replace them. This is the start of the chests file:
 
 ```json
 {
@@ -63,13 +83,15 @@ can replace them. This is the chests file:
       "terms": [
         { "condition": "betterluck:loot_table_match", "loot_table_id": "^.*?:chests/.*" },
         { "condition": "betterluck:loot_table_match", "loot_table_id": "^mvs:.*" },
-        { "condition": "betterluck:loot_table_match", "loot_table_id": "^structory[_:].*" }
+        { "condition": "betterluck:loot_table_match", "loot_table_id": "^structory[_:].*" },
+        { "condition": "betterluck:loot_table_match", "loot_table_id": "^mtr:(?!.*(decorated_pot|suspicious|empty)).*" }
       ]
     }
   ]
 }
 ```
 
-- `profile` picks which config section supplies the numbers: `chests`, `entities`, `fortune` or `fishing`.
+- `profile` picks which config section supplies the numbers: `chests`, `entities`, `fortune`, `fishing` or
+  `quests`.
 - `betterluck:loot_table_match` matches the loot table's id against a regular expression.
 - A file can also set `roll`, `per`, `chance` and `saturation`. A number given in the file wins over the config.
