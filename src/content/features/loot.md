@@ -48,7 +48,8 @@ A beaten trial spawner throws out one reward for each player who fought. Each re
 works for vanilla trial chambers and for any mod's trial spawners, such as Moog's Mineshafts Reimagined and Sunken
 Spires, whatever loot table they throw out.
 
-Extra rolls never add trial keys or ominous trial keys, so you can't open more vaults than usual. The rewards land on
+Extra rolls never add trial keys or ominous trial keys, so you can't open more vaults than usual, and the vaults'
+own rewards don't get extra rolls. The spawner rewards land on
 the spawner like normal, so in multiplayer whoever picks them up gets them.
 
 ## Bosses
@@ -84,15 +85,16 @@ values from commands can't roll a table hundreds of times at once.
   position. Useful Luck rolled every table as if it were a chest.
 - **No lost items.** When merged stacks go over the stack size, Better Luck splits them. Useful Luck threw the extra
   away.
-- **Optional enchantment upgrade.** Luck can raise one enchantment on enchanted loot by a level. It's off by default:
-  turn it on in `[loot.enchantUpgrade]`.
+- **Optional enchantment upgrade.** Luck can raise one enchantment on enchanted loot by a level (chests, mobs, fishing
+  and the like; not block drops). It's off by default: turn it on in `[loot.enchantUpgrade]`.
 - **Everything is in the config,** including the item blacklist and a loot table blacklist.
 
 ## Blacklists
 
 - **`blacklistedItems`**: items that extra rolls never add. Maps and exploration scrolls are on it by default, since
   extra copies of them are pointless, and so are The Twilight Forest's Tower Key, Lamp of Cinders and Mazebreaker
-  Pickaxe, which are each placed once in their vault or key chest.
+  Pickaxe, which are each placed once in their vault or key chest. It covers everything an extra roll brings, including what other mods'
+  loot modifiers add to it, and bonus archaeology finds.
 - **`blacklistedLootTables`**: loot tables that never get extra rolls, as regular expressions. `"^mvs:.*"` skips every
   table in the `mvs` namespace.
 
