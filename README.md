@@ -38,3 +38,7 @@ A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and 
 ## License
 
 MIT, like the mod. See [LICENSE](LICENSE).
+
+The clover icon (`static/icon.png`, `static/icon32.png`) is `clover-fill` from
+[Keyline Icons](https://github.com/keyline-icons/keyline-icons), MIT License, recoloured with a green gradient. Its
+notice is in [LICENSE-keyline-icons.txt](LICENSE-keyline-icons.txt).

@@ -60,6 +60,7 @@
 		<svg viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h22M4 15h22M4 23h22" /></svg>
 	</button>
 	<a class="brand" href="{base}/">
+		<img src="{base}/icon.png" alt="" width="28" height="28" />
 		<span class="brand-name">Better Luck</span>
 		<span>Docs</span>
 	</a>
@@ -78,6 +79,7 @@
 </div>
 
 <footer class="site-footer">
-	Better Luck is made by AlphaSucks, based on Useful Luck by azukaar. MIT licensed. The other mods named here belong to
+	Better Luck is made by AlphaSucks, based on Useful Luck by azukaar. MIT licensed. Clover icon from
+	<a href="https://github.com/keyline-icons/keyline-icons" target="_blank" rel="noopener">Keyline Icons</a> (MIT). The other mods named here belong to
 	their authors.
 </footer>
