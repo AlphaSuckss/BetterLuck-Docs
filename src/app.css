@@ -158,9 +158,9 @@ button {
 }
 
 .brand img {
-	width: 65px;
-	height: 24px;
-	image-rendering: pixelated;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
 }
 
 .navbar-link {

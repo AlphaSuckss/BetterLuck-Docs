@@ -86,8 +86,8 @@
 		bind:this={input}
 		bind:value={query}
 		type="search"
-		placeholder="Search the wiki"
-		aria-label="Search the wiki"
+		placeholder="Search the docs"
+		aria-label="Search the docs"
 		onfocus={() => {
 			focused = true;
 			load();
