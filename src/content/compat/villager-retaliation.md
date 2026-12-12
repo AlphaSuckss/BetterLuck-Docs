@@ -4,7 +4,8 @@ description: "Luck in Kingdoms: Villager Retaliation: quest rewards."
 order: 8
 ---
 [Kingdoms: Villager Retaliation](https://www.curseforge.com/minecraft/mc-mods/villager-retaliation) rolls
-quest rewards from loot tables with your luck. Better Luck gives those rolls extra rolls, using the `quests` loot type:
+quest rewards with your luck. Better Luck gives those rolls extra rolls, using the `quests` loot type. That covers both
+the reward tables written inside its quest files and any loot table a quest points to:
 
 | Setting | Default |
 |---|---|
@@ -17,3 +18,5 @@ Villagers' own drops (from its profession tables) count as mob drops, so they ge
 player kills them.
 
 The settings are in `[loot.quests]` in the [config](/config). No Better Luck setting is needed to turn it on.
+`villagerretaliation = false` in `betterluck-startup.toml` removes the small hook that finds the rewards written
+inside quest files.

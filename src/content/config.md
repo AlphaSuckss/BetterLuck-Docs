@@ -36,7 +36,7 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation` |
 | `[features]` | `archaeology`, `trialSpawners`, `enchantingTable` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
