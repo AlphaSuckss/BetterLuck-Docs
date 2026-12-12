@@ -1,0 +1,49 @@
+---
+title: "Better Luck"
+nav_title: "Overview"
+description: "What Better Luck does, what it needs and where to get it."
+order: 1
+---
+Better Luck is a NeoForge 1.21.1 mod that makes the **Luck** attribute do something. In vanilla Minecraft, luck
+barely matters outside fishing. With Better Luck it gives you more loot, better enchantments and better odds in a
+list of other mods.
+
+Anything that changes your luck counts: Luck and Bad Luck potions, gear and other mods. Better Luck doesn't add new
+ways to get luck of its own, except letting you wear a Rabbit's Foot as a charm when Curios or Accessories is
+installed.
+
+Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mods/useful-luck) by azukaar.
+
+## What luck does
+
+- **More loot.** Chests, mob drops, Fortune ore drops and, if you turn it on, fishing get extra rolls of their loot
+  table. See [Extra loot](/features/loot).
+- **Better enchanting.** At the enchanting table, luck may raise one of the new enchantments by a level. See
+  [Enchanting table](/features/enchanting).
+- **Your luck on screen,** next to the hotbar. See [Luck display](/features/luck-display).
+- **Luck in other mods:** [Overgeared](/compat/overgeared), [Locks Reforged](/compat/locks-reforged),
+  [MineVegas Casino](/compat/minevegas-casino), [Cobblemon](/compat/cobblemon),
+  [Farmer's Delight](/compat/farmers-delight), [Bountiful](/compat/bountiful) and
+  [Curios and Accessories](/compat/curios-and-accessories). It also [works with](/compat/works-with) Apotheosis,
+  Lootr and the fishing mods.
+
+Bad luck works against you in the mod features. It never takes loot away. See [How luck works](/how-luck-works).
+
+## Requirements
+
+- Minecraft 1.21.1 with NeoForge 21.1.168 or newer.
+- No other mods are needed. Each mod's compat turns itself on when that mod is installed.
+- Don't install Better Luck alongside Useful Luck. Better Luck already does everything Useful Luck does, and the game
+  refuses to start with both.
+
+Install it on the server and on every player's game. The luck display and the config screen are client side; everything
+else runs on the server.
+
+## Settings
+
+Every number can be changed. See [Config](/config).
+
+## Source and license
+
+The source is at [github.com/AlphaSuckss/BetterLuck](https://github.com/AlphaSuckss/BetterLuck). Better Luck is MIT
+licensed, like Useful Luck.

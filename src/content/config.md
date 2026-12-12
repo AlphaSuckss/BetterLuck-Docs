@@ -1,0 +1,231 @@
+---
+title: "Config"
+nav_title: "Config"
+description: "Where the settings are, how to change them, and every setting with its default."
+order: 3
+---
+Better Luck has two config files:
+
+- **`config/betterluck-server.toml`**: everything that changes the game. It's a per-world server config, synced to
+  players when they join.
+- **`config/betterluck-client.toml`**: the [luck display](/features/luck-display). Each player has their own.
+
+## Changing settings
+
+- **In game:** Mods, Better Luck, Config. In singleplayer you can change everything there. On a dedicated server
+  NeoForge doesn't let players change the server's config, so edit the file on the server instead.
+- **In the file:** changes are picked up while the game is running.
+- **With a datapack:** which loot tables each loot type covers. See [Extra loot](/features/loot#datapacks).
+
+Every compat section only does anything when its mod is installed, and each has its own switch.
+
+## Server settings
+
+### `[luck]`
+
+How luck is read. Luck is the luck attribute: Luck and Bad Luck potions, items and mods that change it all count.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `maxCountedLuck` | `1024.0` | 0.0 to 1000000.0 | Luck above this (and bad luck below minus this) is ignored. |
+| `negativeLuckPenalties` | `true` |  | If true, negative luck (Bad Luck) works against the player in the compat features: worse casino odds, more lost pick durability and so on. Loot never goes below normal. |
+
+### `[loot]`
+
+Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is set by the data/betterluck/loot_modifiers/*.json files, which a datapack can override.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Master switch for all extra loot rolls. |
+| `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
+| `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
+| `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass"]` |  | Items that extra rolls never add (each extra roll skips them). |
+| `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
+
+### `[loot.chests]`
+
+Container loot: chests, barrels, minecarts with chests, Lootr containers.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `1` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `1.0` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `27` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.entities]`
+
+Mob drops when a player gets the kill.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.1` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `10` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.fortune]`
+
+Ore drops mined with Fortune.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `1` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.6` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `12` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.fishing]`
+
+Fishing catches. Vanilla luck already improves fishing, so this is off by default.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `false` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.25` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `4` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.enchantUpgrade]`
+
+Luck can raise one enchantment on enchanted loot by a level.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `false` |  | Apply to all enchanted loot (Locks Reforged loot has its own switch below). |
+| `chancePerLuck` | `0.02` | 0.0 to 1.0 | Chance per luck point for each enchanted item. |
+| `maxChance` | `0.25` | 0.0 to 1.0 | Highest chance. |
+| `allowAboveMaxLevel` | `false` |  | Allow going past an enchantment's normal max level. |
+
+### `[overgeared]`
+
+Overgeared compat. Only does anything when Overgeared is installed.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `perfectZonePerLuck` | `0.5` | 0.0 to 100.0 | Forging minigame: extra width of the perfect zone per luck point (the bar is 100 wide). |
+| `perfectZoneMax` | `4.0` | 0.0 to 100.0 | Most extra perfect-zone width. |
+| `goodZonePerLuck` | `1.0` | 0.0 to 100.0 | Forging minigame: extra width of the good zone per luck point. |
+| `goodZoneMax` | `8.0` | 0.0 to 100.0 | Most extra good-zone width. |
+| `qualityBumpPerLuck` | `0.02` | 0.0 to 1.0 | Chance per luck point that a forged item comes out one quality tier higher. |
+| `qualityBumpMax` | `0.2` | 0.0 to 1.0 | Highest quality-bump chance. |
+| `bumpToMasterwork` | `false` |  | Allow luck to bump Perfect to Masterwork (Overgeared has its own Masterwork chance). |
+| `breakSavePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that an item which would really break survives as Broken instead (only when Overgeared's quality break system is on). |
+| `breakSaveMax` | `0.5` | 0.0 to 1.0 | Highest break-save chance. |
+| `lootQualityBumpPerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that looted Overgeared gear rolls one quality tier higher. |
+| `lootQualityBumpMax` | `0.3` | 0.0 to 1.0 | Highest loot quality-bump chance. |
+
+### `[locks]`
+
+Locks Reforged compat. Only does anything when Locks Reforged is installed.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `freeWrongPinPerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that a wrong pin costs the lock pick no durability. |
+| `freeWrongPinMax` | `0.4` | 0.0 to 1.0 | Highest free-wrong-pin chance. |
+| `pickBreakSavePerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point that a wrong pin which would break the pick is forgiven. |
+| `pickBreakSaveMax` | `0.5` | 0.0 to 1.0 | Highest pick-break-save chance. |
+| `keepProgressPerLuck` | `0.04` | 0.0 to 1.0 | Picking with an empty hand: chance per luck point that a wrong pin does not reset progress. |
+| `keepProgressMax` | `0.4` | 0.0 to 1.0 | Highest keep-progress chance. |
+| `lootEnchantUpgrade` | `true` |  | Luck can raise an enchantment on locks and lock picks found in loot. |
+| `lootEnchantPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point for each enchanted lock or pick in loot. |
+| `lootEnchantMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+
+### `[minevegas]`
+
+MineVegas Casino compat. Only does anything when MineVegas Casino is installed. The player who starts a game is the one whose luck counts.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `roulette` | `true` |  | Luck at roulette. |
+| `slotMachine` | `true` |  | Luck at the slot machine. |
+| `fortuneWheel` | `true` |  | Luck at the fortune wheel. |
+| `plinko` | `true` |  | Luck at plinko. |
+| `duckDerby` | `true` |  | Luck at duck derby. |
+| `blackjack` | `true` |  | Luck at blackjack. |
+| `baccarat` | `true` |  | Luck at baccarat. |
+| `poker` | `true` |  | Luck at poker. |
+| `winChancePerLuck` | `1.0` | 0.0 to 100.0 | Roulette, slots, wheel, plinko and duck derby: win chance added per luck point, in percentage points. |
+| `winChanceMax` | `10.0` | 0.0 to 100.0 | Most win chance luck can add (or take away with bad luck), in percentage points. |
+| `applyToUnsetOdds` | `true` |  | Machines with no win chance set by the server play pure random. If true, luck still applies there: the game then uses its natural odds plus the luck bonus. If false, luck only works where odds are set. |
+| `cardBiasPerLuck` | `4.0` | 0.0 to 100.0 | Blackjack, baccarat and poker: how much the deal favours the player per luck point (MineVegas's own bias scale, -100 to 100). Only solo rounds; a group round shares one deal. |
+| `cardBiasMax` | `30.0` | 0.0 to 100.0 | Most bias luck can add or take away. |
+
+### `[enchanting]`
+
+Enchanting table: luck may raise one enchantment on the item you just enchanted by a level.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `upgradeChancePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point. |
+| `upgradeChanceMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
+| `allowAboveMaxLevel` | `false` |  | Allow going past an enchantment's normal max level. |
+
+### `[cobblemon]`
+
+Cobblemon compat. Only does anything when Cobblemon is installed.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `shinyBoostPerLuck` | `0.1` | 0.0 to 100.0 | Shiny odds boost per luck point for Pokemon spawned near you. 0.1 means each luck point makes a shiny 10% more likely (1 in 8192 becomes 1 in 4096 at luck 10). Bad luck makes shinies rarer the same way. |
+| `shinyBoostMax` | `1.0` | 0.0 to 100.0 | Largest boost: 1.0 means shinies at most twice as likely (or half as likely with bad luck). |
+| `extraDropRollPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point that a defeated Pokemon rolls its drop table one extra time. |
+| `extraDropRollMax` | `0.5` | 0.0 to 1.0 | Highest extra drop roll chance. |
+
+### `[farmersdelight]`
+
+Farmer's Delight compat. Only does anything when Farmer's Delight is installed.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `cuttingBonusPerLuck` | `0.02` | 0.0 to 1.0 | Cutting board: added chance per luck point for each chance-based output (works like Fortune on the knife). |
+| `cuttingBonusMax` | `0.2` | 0.0 to 1.0 | Most added chance. |
+
+### `[accessories]`
+
+Curios and Accessories compat: a vanilla Rabbit's Foot can be worn in the charm slot for luck. Luck from any worn accessory already counts everywhere in Better Luck.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `rabbitFootCharm` | `true` |  | Let a Rabbit's Foot be worn in the charm slot for luck. |
+| `rabbitFootLuck` | `1.0` | 0.0 to 1024.0 | Luck the worn Rabbit's Foot gives. Takes effect when it is next put on. |
+
+### `[bountiful]`
+
+Bountiful compat. Only does anything when Bountiful is installed. Bounties are made for the whole board before anyone looks at them, so luck works when you cash one in.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `rewardBonusPerLuck` | `0.05` | 0.0 to 10.0 | Extra item rewards per luck point, as a share of the reward (0.05 = 5% more). |
+| `rewardBonusMax` | `0.5` | 0.0 to 10.0 | Most extra (0.5 = up to 50% more items). |
+
+### `[debug]`
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `logLuckRolls` | `false` |  | Log every luck calculation at info level. For testing only. |
+
+## Client settings
+
+### `[hud]`
+
+Shows your current luck on screen.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `showLuck` | `true` |  | Show your luck on screen. |
+| `hideAtZero` | `true` |  | Hide it while your luck is 0. |
+| `position` | `NEXT_TO_HOTBAR` |  | Where on the screen it goes. |
+| `offsetX` | `0` | -1000 to 1000 | Move it right (or left, negative) by this many pixels. |
+| `offsetY` | `0` | -1000 to 1000 | Move it down (or up, negative) by this many pixels. |
