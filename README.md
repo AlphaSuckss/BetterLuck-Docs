@@ -10,8 +10,8 @@ The site is a static [SvelteKit](https://svelte.dev/) app, built to plain HTML a
 ## Pages
 
 Every page is a Markdown file in `src/content/`. The folder sets the sidebar section (`features/`, `compat/`, or the
-top level for "Start here"), and the front matter sets the title, description and order. The settings tables in
-`src/content/config.md` were generated from the mod's config classes, so update them when a setting changes.
+top level for "Start here"), and the front matter sets the title, description and order. The settings tables are
+in `src/content/config.md`.
 
 ## Develop
 
