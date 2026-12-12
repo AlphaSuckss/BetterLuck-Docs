@@ -10,9 +10,10 @@ you'd normally get.
 |---|---|
 | Chests, barrels and other containers | 1 extra roll per luck point |
 | Mobs killed by a player | a 10% chance of an extra roll for every 2 luck |
-| Ores mined with Fortune | a 60% chance of an extra roll per luck point, sometimes (10/20/30% at Fortune I/II/III) |
+| Ores mined with Fortune | a 60% chance of an extra roll per luck point, sometimes (10/20/30% at Fortune I/II/III); never with Silk Touch |
 | Fishing | off by default, since vanilla luck already helps fishing |
 | Quest rewards rolled from a loot table with your luck | 1 extra roll for every 2 luck, 25% each |
+| Trial spawner rewards | 1 extra roll for every 2 luck, 50% each |
 
 Your first luck point doesn't count (`luckOffset` is 1). So with luck 10, a dungeon chest gets 9 extra rolls.
 
@@ -31,16 +32,25 @@ somewhere else:
 - Structory
 - the King's Tribute bag from Kings & Monsters
 
-Decorated pots, suspicious sand and gravel, and trial spawners in those mods are left alone. Brushing has its own
-bonus instead: see [Archaeology](/features/archaeology).
+Decorated pots and suspicious sand and gravel in those mods are left alone. A pot only holds one item, so extra rolls
+would be lost, and brushing has its own bonus: see [Archaeology](/features/archaeology).
+
+## Trial spawners
+
+A beaten trial spawner throws out one reward for each player who fought. Each reward uses that player's luck. This
+works for vanilla trial chambers and for any mod's trial spawners, such as Moog's Mineshafts Reimagined and Sunken
+Spires, whatever loot table they throw out.
+
+Extra rolls never add trial keys or ominous trial keys, so you can't open more vaults than usual. The rewards land on
+the spawner like normal, so in multiplayer whoever picks them up gets them.
 
 Quest rewards are their own loot type, `quests`. Right now that's
 [Kingdoms: Villager Retaliation](/compat/villager-retaliation).
 
 ## How the numbers work
 
-Each loot type has its own settings in `[loot.chests]`, `[loot.entities]`, `[loot.fortune]`, `[loot.fishing]` and
-`[loot.quests]`:
+Each loot type has its own settings in `[loot.chests]`, `[loot.entities]`, `[loot.fortune]`, `[loot.fishing]`,
+`[loot.quests]` and `[loot.spawners]`:
 
 - **`luckPerStep`**: luck points needed for each step.
 - **`rollsPerStep`**: extra rolls per step.
@@ -49,7 +59,8 @@ Each loot type has its own settings in `[loot.chests]`, `[loot.entities]`, `[loo
   thinned out, so one item can't fill a whole chest.
 
 Extra rolls = (luck - `luckOffset`) / `luckPerStep`, rounded down, times `rollsPerStep`. Each one then happens with
-`rollChance`.
+`rollChance`. One roll never gets more than `maxExtraRolls` (64) extra rolls, however high the luck, so huge luck
+values from commands can't roll a table hundreds of times at once.
 
 ## What changed from Useful Luck
 
@@ -91,7 +102,9 @@ can replace them. This is the start of the chests file:
 }
 ```
 
-- `profile` picks which config section supplies the numbers: `chests`, `entities`, `fortune`, `fishing` or
-  `quests`.
+- `profile` picks which config section supplies the numbers: `chests`, `entities`, `fortune`, `fishing`,
+  `quests` or `spawners`.
+- `betterluck:trial_spawner_reward` passes while a trial spawner is throwing out a reward. The spawners file uses it
+  instead of table names, since trial spawners can throw out any table.
 - `betterluck:loot_table_match` matches the loot table's id against a regular expression.
 - A file can also set `roll`, `per`, `chance` and `saturation`. A number given in the file wins over the config.

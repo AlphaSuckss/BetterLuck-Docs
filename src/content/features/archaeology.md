@@ -17,4 +17,10 @@ It works with mods that add brushable blocks or archaeology loot, as long as the
 includes Better Archeology, Wan's Ancient Beasts (its archaeology enchantment still adds its own luck) and Sweety's
 Archaeology.
 
+With Lootr, each player brushes their own copy of a suspicious block. Each player's find can come with its own bonus
+find.
+
+A bonus find is decided on the first brush stroke and saved with the block, so it isn't lost if you stop brushing
+and come back later.
+
 The settings are in `[archaeology]` in the [config](/config).

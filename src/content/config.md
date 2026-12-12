@@ -4,11 +4,13 @@ nav_title: "Config"
 description: "Where the settings are, how to change them, and every setting with its default."
 order: 3
 ---
-Better Luck has two config files:
+Better Luck has three config files:
 
 - **`config/betterluck-server.toml`**: everything that changes the game. It's a per-world server config, synced to
   players when they join.
 - **`config/betterluck-client.toml`**: the [luck display](/features/luck-display). Each player has their own.
+- **`config/betterluck-startup.toml`**: switches that stop Better Luck from hooking into a mod or game feature at all.
+  See [Turning things off](#turning-things-off).
 
 ## Changing settings
 
@@ -17,7 +19,29 @@ Better Luck has two config files:
 - **In the file:** changes are picked up while the game is running.
 - **With a datapack:** which loot tables each loot type covers. See [Extra loot](/features/loot#datapacks).
 
-Every compat section only does anything when its mod is installed, and each has its own switch.
+Every compat section only does anything when its mod is installed.
+
+## Turning things off
+
+Everything can be turned off on its own:
+
+- **One feature:** each feature has its own switch in `betterluck-server.toml`. For example, `[loot.spawners]`
+  `enabled`, `[archaeology]` `enabled`, `[overgeared]` `breakSave` or `[minevegas]` `poker`.
+- **A whole mod's compat:** each compat section has an `enabled` switch, such as `[cobblemon]` `enabled`.
+- **One structure mod's extra chest loot:** add its namespace to `blacklistedLootTables`, such as `"^mtr:.*"`.
+- **All extra loot:** `[loot]` `enabled`.
+
+These all change while the game is running. If you need Better Luck to not touch a mod or game feature at all, for
+example because another mod's update clashes with it, use `config/betterluck-startup.toml` instead:
+
+| Section | Switches |
+|---|---|
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr` |
+| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable` |
+
+Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
+changing it. On a server, change it on the server; the Overgeared forging-zone hook runs on each player's game, so
+players turn `overgeared` off in their own file for that.
 
 ## Server settings
 
@@ -28,7 +52,7 @@ How luck is read. Luck is the luck attribute: Luck and Bad Luck potions, items a
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `maxCountedLuck` | `1024.0` | 0.0 to 1000000.0 | Luck above this (and bad luck below minus this) is ignored. |
-| `negativeLuckPenalties` | `true` |  | If true, negative luck (Bad Luck) works against the player in the compat features: worse casino odds, more lost pick durability and so on. Loot never goes below normal. |
+| `negativeLuckPenalties` | `true` |  | If true, negative luck (Bad Luck) works against the player in the compat features: worse casino odds, more lost pick durability and so on. Bad luck never takes loot away: extra loot rolls just stop. |
 
 ### `[loot]`
 
@@ -38,6 +62,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 |---|---|---|---|
 | `enabled` | `true` |  | Master switch for all extra loot rolls. |
 | `luckOffset` | `1.0` | 0.0 to 1000.0 | Luck points ignored before extra rolls start. Useful Luck used 1 (your first luck point did nothing); 0 makes every point count. |
+| `maxExtraRolls` | `64` | 0 to 1000 | Most extra rolls one loot roll can get, however high the luck. Keeps huge luck values (from commands or stacked effects) from rolling a table hundreds of times in one tick; a chest can't hold that much anyway. |
 | `fishingCountsLuckOfTheSea` | `true` |  | For the fishing profile: count Luck of the Sea levels as luck. |
 | `blacklistedItems` | `["minecraft:map", "minecraft:filled_map", "ars_additions:exploration_warp_scroll", "ars_nouveau:exploration_scroll", "the_bumblezone:honey_compass"]` |  | Items that extra rolls never add (each extra roll skips them). |
 | `blacklistedLootTables` | `[]` |  | Loot tables (regular expressions on the table id) that never get extra rolls. Example: "^mvs:.*" skips every table in the mvs namespace. |
@@ -102,6 +127,18 @@ Quest rewards that mods roll from loot tables with your luck, such as Kingdoms: 
 | `rollChance` | `0.25` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
 
+### `[loot.spawners]`
+
+Rewards a trial spawner throws out when you beat it, in vanilla trial chambers or any mod's. Each player's reward uses that player's luck. Extra rolls never add trial keys or ominous trial keys.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.5` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
 ### `[loot.enchantUpgrade]`
 
 Luck can raise one enchantment on enchanted loot by a level.
@@ -120,15 +157,19 @@ Overgeared compat. Only does anything when Overgeared is installed.
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
+| `forgingZones` | `true` |  | Luck widens the forging minigame zones. |
 | `perfectZonePerLuck` | `0.5` | 0.0 to 100.0 | Forging minigame: extra width of the perfect zone per luck point (the bar is 100 wide). |
 | `perfectZoneMax` | `4.0` | 0.0 to 100.0 | Most extra perfect-zone width. |
 | `goodZonePerLuck` | `1.0` | 0.0 to 100.0 | Forging minigame: extra width of the good zone per luck point. |
 | `goodZoneMax` | `8.0` | 0.0 to 100.0 | Most extra good-zone width. |
+| `forgingQualityBump` | `true` |  | Luck may raise the quality of forged items. |
 | `qualityBumpPerLuck` | `0.02` | 0.0 to 1.0 | Chance per luck point that a forged item comes out one quality tier higher. |
 | `qualityBumpMax` | `0.2` | 0.0 to 1.0 | Highest quality-bump chance. |
 | `bumpToMasterwork` | `false` |  | Allow luck to bump Perfect to Masterwork (Overgeared has its own Masterwork chance). |
+| `breakSave` | `true` |  | Luck may stop gear from really breaking. |
 | `breakSavePerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that an item which would really break survives as Broken instead (only when Overgeared's quality break system is on). |
 | `breakSaveMax` | `0.5` | 0.0 to 1.0 | Highest break-save chance. |
+| `lootQualityBump` | `true` |  | Luck may raise the quality of looted Overgeared gear. |
 | `lootQualityBumpPerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that looted Overgeared gear rolls one quality tier higher. |
 | `lootQualityBumpMax` | `0.3` | 0.0 to 1.0 | Highest loot quality-bump chance. |
 
@@ -139,10 +180,13 @@ Locks Reforged compat. Only does anything when Locks Reforged is installed.
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
+| `freeWrongPin` | `true` |  | Luck may make a wrong pin cost no durability. |
 | `freeWrongPinPerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that a wrong pin costs the lock pick no durability. |
 | `freeWrongPinMax` | `0.4` | 0.0 to 1.0 | Highest free-wrong-pin chance. |
+| `pickBreakSave` | `true` |  | Luck may stop a lock pick from breaking. |
 | `pickBreakSavePerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point that a wrong pin which would break the pick is forgiven. |
 | `pickBreakSaveMax` | `0.5` | 0.0 to 1.0 | Highest pick-break-save chance. |
+| `keepProgress` | `true` |  | Luck may keep empty-hand picking progress after a wrong pin. |
 | `keepProgressPerLuck` | `0.04` | 0.0 to 1.0 | Picking with an empty hand: chance per luck point that a wrong pin does not reset progress. |
 | `keepProgressMax` | `0.4` | 0.0 to 1.0 | Highest keep-progress chance. |
 | `lootEnchantUpgrade` | `true` |  | Luck can raise an enchantment on locks and lock picks found in loot. |
@@ -198,8 +242,10 @@ Cobblemon compat. Only does anything when Cobblemon is installed.
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
+| `shinyBoost` | `true` |  | Luck raises shiny odds. |
 | `shinyBoostPerLuck` | `0.1` | 0.0 to 100.0 | Shiny odds boost per luck point for Pokemon spawned near you. 0.1 means each luck point makes a shiny 10% more likely (1 in 8192 becomes 1 in 4096 at luck 10). Bad luck makes shinies rarer the same way. |
 | `shinyBoostMax` | `1.0` | 0.0 to 100.0 | Largest boost: 1.0 means shinies at most twice as likely (or half as likely with bad luck). |
+| `extraDrops` | `true` |  | Luck may give defeated Pokemon an extra drop roll. |
 | `extraDropRollPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point that a defeated Pokemon rolls its drop table one extra time. |
 | `extraDropRollMax` | `0.5` | 0.0 to 1.0 | Highest extra drop roll chance. |
 

@@ -12,7 +12,8 @@ Extra loot rolls go through Apotheosis too, so extra gear from chests can come o
 
 ## Lootr
 
-Lootr gives each player their own copy of a chest. Each copy gets that player's extra rolls.
+Lootr gives each player their own copy of a chest. Each copy gets that player's extra rolls. Lootr's suspicious
+sand and gravel work too: each player's find can come with a [bonus find](/features/archaeology).
 
 ## Tide, Aquaculture and Fishing Real
 

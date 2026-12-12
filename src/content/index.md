@@ -16,8 +16,8 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
 
 ## What luck does
 
-- **More loot.** Chests, mob drops, Fortune ore drops and, if you turn it on, fishing get extra rolls of their loot
-  table. See [Extra loot](/features/loot).
+- **More loot.** Chests, mob drops, Fortune ore drops, trial spawner rewards and, if you turn it on, fishing get
+  extra rolls of their loot table. See [Extra loot](/features/loot).
 - **Bonus archaeology finds.** Brushing may turn up a second find. See [Archaeology](/features/archaeology).
 - **Better enchanting.** At the enchanting table, luck may raise one of the new enchantments by a level. See
   [Enchanting table](/features/enchanting).
