@@ -13,7 +13,7 @@ counts:
 - commands, such as `/attribute @s minecraft:generic.luck base set 5`;
 - a Rabbit's Foot worn as a charm, with [Curios or Accessories](/compat/curios-and-accessories).
 
-The [luck display](/features/luck-display) shows your current total.
+The [luck display](/features/luck-display), once you turn it on, shows your current total.
 
 ## How much counts
 

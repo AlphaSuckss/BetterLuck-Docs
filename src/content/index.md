@@ -23,7 +23,7 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
   [Enchanting table](/features/enchanting).
 - **Cheaper villager trades.** Luck takes a share off prices while you trade. See
   [Villager trades](/features/villager-trades).
-- **Your luck on screen,** next to the hotbar. See [Luck display](/features/luck-display).
+- **Your luck on screen,** next to the hotbar, if you turn it on. See [Luck display](/features/luck-display).
 - **Luck in other mods:** [Overgeared](/compat/overgeared), [Locks Reforged](/compat/locks-reforged),
   [MineVegas Casino](/compat/minevegas-casino), [Cobblemon](/compat/cobblemon),
   [Farmer's Delight](/compat/farmers-delight), [Bountiful](/compat/bountiful),

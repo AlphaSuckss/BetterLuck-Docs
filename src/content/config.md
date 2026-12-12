@@ -415,7 +415,7 @@ Shows your current luck on screen.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
-| `showLuck` | `true` |  | Show your luck on screen. |
+| `showLuck` | `false` |  | Off by default: turn it on to see your luck on screen. |
 | `hideAtZero` | `true` |  | Hide it while your luck is 0. |
 | `position` | `NEXT_TO_HOTBAR` |  | Where on the screen it goes. |
 | `offsetX` | `0` | -1000 to 1000 | Move it right (or left, negative) by this many pixels. |
