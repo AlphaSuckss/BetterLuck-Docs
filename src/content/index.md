@@ -21,7 +21,7 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
 - **Bonus archaeology finds.** Brushing may turn up a second find. See [Archaeology](/features/archaeology).
 - **Better enchanting.** At the enchanting table, luck may raise one of the new enchantments by a level. See
   [Enchanting table](/features/enchanting).
-- **Cheaper villager trades.** Luck takes a share off prices while you trade. See
+- **Cheaper villager trades.** Luck takes a share off prices while you trade, wandering traders included. See
   [Villager trades](/features/villager-trades).
 - **Your luck on screen,** next to the hotbar, if you turn it on. See [Luck display](/features/luck-display).
 - **Luck in other mods:** [Overgeared](/compat/overgeared), [Locks Reforged](/compat/locks-reforged),
@@ -33,7 +33,7 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
   [Tensura: Reincarnated](/compat/tensura), [Ice and Fire](/compat/ice-and-fire), [Ex Deorum](/compat/ex-deorum) and
   [The Aether](/compat/the-aether). It also
   [works with](/compat/works-with) Apotheosis, Lootr, Artifacts, Ars Nouveau, L_Ender's Cataclysm, The Twilight Forest,
-  the fishing mods, archaeology mods and many structure mods.
+  The Frozen Dominion, Villager Overhaul, the fishing mods, archaeology mods and any structure mod's chests.
 
 Bad luck works against you in the mod features. It never takes loot away. See [How luck works](/how-luck-works).
 

@@ -22,8 +22,19 @@ turn it on, `fishingCountsLuckOfTheSea` decides whether Luck of the Sea levels c
 
 ## Which chests count
 
-Every loot table in a `chests/` folder counts, from any mod. So do structure mods that keep their chest tables
-somewhere else:
+Any loot you get by opening a container counts, whatever the loot table is called: chests, barrels, dispensers,
+minecarts with chests and Lootr's containers, from vanilla or any mod. So does a decorated pot's loot when you break it,
+using the luck of whoever broke it. That takes in structure mods that name their chest tables their own way, such as
+Luki's Grand Capitals, Jaki's villages, Dwarf's Tyranny, Villages & Pillages and Supplementaries' galleon chests and
+safes.
+
+A container only has so much room: a pot holds one item, and a chest can fill up. Whatever doesn't fit drops on the
+ground beside it instead of being lost.
+
+`anyContainer = false` in `[loot.chests]` turns this off, leaving only the tables below.
+
+Loot tables in a `chests/` folder count however they're rolled, from any mod. So do structure mods that roll their
+chest tables in other ways:
 
 - Moog's Temples Reimagined, Moog's Mineshafts Reimagined, Moog's Bountiful Structures and Moog's Voyager Structures
 - Sunken Spires
@@ -39,8 +50,9 @@ Some mods add their own loot to vanilla chests by rolling a second table on top,
 That added loot comes again with each of the chest's extra rolls, so it grows with your luck too. Iron's added tables
 don't also get extra rolls of their own, so its loot doesn't grow twice as fast as everything else.
 
-Decorated pots and suspicious sand and gravel in those mods are left alone. A pot only holds one item, so extra rolls
-would be lost, and brushing has its own bonus: see [Archaeology](/features/archaeology).
+Loot rolled some other way, such as a reward handed straight to you or a table rolled with `/loot`, isn't chest loot
+unless its table is one of the above. Suspicious sand and gravel are left alone: brushing has its own bonus, see
+[Archaeology](/features/archaeology).
 
 ## Trial spawners
 
@@ -55,7 +67,7 @@ the spawner like normal, so in multiplayer whoever picks them up gets them.
 ## Bosses
 
 Bosses are the mobs in the shared `c:bosses` tag: the Wither, L_Ender's Cataclysm's and The Twilight Forest's bosses,
-and other mods' that use the tag. A boss kill still gets extra rolls of stackable drops like ingots, scales and
+and other mods' that use the tag. The Frozen Dominion's bosses count too. A boss kill still gets extra rolls of stackable drops like ingots, scales and
 materials, but never a second copy of an unstackable one: a boss weapon, scepter, egg or music disc. That keeps a
 boss's one-of-a-kind drop one of a kind. `bossUnstackables` in `[loot.entities]` turns it back on.
 
@@ -111,10 +123,11 @@ can replace them. This is the start of the chests file:
     {
       "condition": "minecraft:any_of",
       "terms": [
+        { "condition": "betterluck:container_fill" },
         { "condition": "betterluck:loot_table_match", "loot_table_id": "^.*?:chests/.*" },
         { "condition": "betterluck:loot_table_match", "loot_table_id": "^mvs:.*" },
         { "condition": "betterluck:loot_table_match", "loot_table_id": "^structory[_:].*" },
-        { "condition": "betterluck:loot_table_match", "loot_table_id": "^mtr:(?!.*(decorated_pot|suspicious|empty)).*" }
+        { "condition": "betterluck:loot_table_match", "loot_table_id": "^mtr:(?!.*(suspicious|empty)).*" }
       ]
     }
   ]
@@ -123,6 +136,8 @@ can replace them. This is the start of the chests file:
 
 - `profile` picks which config section supplies the numbers: `chests`, `entities`, `fortune`, `fishing`,
   `quests` or `spawners`.
+- `betterluck:container_fill` passes while a player is opening a container or breaking a decorated pot, whatever the
+  table. It follows `anyContainer` in `[loot.chests]`.
 - `betterluck:trial_spawner_reward` passes while a trial spawner is throwing out a reward. The spawners file uses it
   instead of table names, since trial spawners can throw out any table.
 - `betterluck:loot_table_match` matches the loot table's id against a regular expression.

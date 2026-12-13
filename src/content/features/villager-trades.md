@@ -15,7 +15,17 @@ one item. On cheap trades a small discount rounds down to nothing.
 
 Bad luck raises prices instead, when `negativeLuckPenalties` is on.
 
-Wandering traders have no per-player prices, so they aren't affected.
+## Wandering traders and visitors
+
+Wandering traders and Visiting Villagers' visitors get the same discount while you trade with them. They have no
+per-player prices of their own, so Better Luck lowers their prices when you open the trade screen and puts them back
+when you close it. `wanderingTraders = false` in `[villagers]` leaves them alone.
+
+## Other trading mods
+
+- **Villager Overhaul** sets villager prices again while you trade (its generosity system). Better Luck takes the
+  discount off while it does that and puts it back after, so the discount comes on top of Villager Overhaul's prices.
+- **Trading Post** uses the villagers' own prices, so its trades get the discount as usual.
 
 The settings are in `[villagers]` in the [config](/config). `villagerDiscount = false` in `betterluck-startup.toml`
 removes the hook altogether.

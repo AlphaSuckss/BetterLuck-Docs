@@ -36,8 +36,8 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether` |
-| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether`, `villageroverhaul` |
+| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount`, `containers` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
 changing it. On a server, change it on the server; the Overgeared forging-zone hook runs on each player's game, so
@@ -69,7 +69,7 @@ Extra loot rolls (the Useful Luck system). Which loot tables a profile covers is
 
 ### `[loot.chests]`
 
-Container loot: chests, barrels, minecarts with chests, Lootr containers.
+Container loot: chests, barrels, decorated pots, minecarts with chests, Lootr containers.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
@@ -78,6 +78,7 @@ Container loot: chests, barrels, minecarts with chests, Lootr containers.
 | `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
 | `rollChance` | `1.0` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `27` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+| `anyContainer` | `true` |  | Also count any loot a player gets by opening a container (or breaking a decorated pot), whatever the loot table is called. Covers structure mods that keep their chest loot outside a chests/ folder. Off: only the tables in luck_chests.json count. |
 
 ### `[loot.entities]`
 
@@ -297,11 +298,12 @@ Relics compat. Only does anything when Relics is installed. Rerolling a relic's 
 
 ### `[villagers]`
 
-Villager trades. Luck takes a share off each trade's price while you trade, like a smaller Hero of the Village. Bad luck raises prices when negativeLuckPenalties is on. Wandering traders have no per-player prices, so they aren't affected.
+Villager trades. Luck takes a share off each trade's price while you trade, like a smaller Hero of the Village. Bad luck raises prices when negativeLuckPenalties is on.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
+| `wanderingTraders` | `true` |  | Also wandering traders and Visiting Villagers' visitors. Their prices go back to normal when you stop trading. |
 | `discountPerLuck` | `0.02` | 0.0 to 1.0 | Discount per luck point, as a share of the price (0.02 = 2%). |
 | `discountMax` | `0.2` | 0.0 to 1.0 | Most discount (0.2 = 20%). |
 
@@ -400,6 +402,14 @@ The Aether compat. Only does anything when The Aether is installed. Its dungeon 
 | `goldenAmber` | `true` |  | Stripping Golden Oak with an axe: luck may give a second roll of golden amber. |
 | `amberPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of the second roll. |
 | `amberMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+
+### `[frozenDominion]`
+
+The Frozen Dominion compat. Only does anything when it is installed. Extra rolls never add the citadel's keys (they open its gates, chambers and Chained Coffers one at a time), and extra rolls on its bosses and other citadel mobs never add unstackable items, as with any boss.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
 
 ### `[debug]`
 

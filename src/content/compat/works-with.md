@@ -45,6 +45,18 @@ doesn't apply to them.
 
 Its Abandoned Camp chests and barrels get chest luck.
 
+## The Frozen Dominion
+
+Its bosses (Velkhar, Eira, the Herald of Winter, the Ice Monstrosity and the rest) count as
+[bosses](/features/loot#bosses), so they never drop a second copy of an unstackable item. Extra rolls never add its keys,
+the Ancestors' Signet or the Seal Core, so you can't skip ahead in the citadel. `[frozenDominion]` `enabled` in the
+[config](/config) turns this off.
+
+## Villager Overhaul, Visiting Villagers and Trading Post
+
+The [villager discount](/features/villager-trades) works with all three. Villager Overhaul's prices get the discount on
+top, and Visiting Villagers' visitors get it like wandering traders.
+
 ## Tide, Aquaculture and Fishing Real
 
 All three already count luck for their catches. Better Luck's fishing setting (off by default) also covers
@@ -52,9 +64,11 @@ Aquaculture's lava and nether fishing and Tide's bonus catches. See [Extra loot]
 
 ## Structure mods
 
-Chest loot from any mod's `chests/` folder gets extra rolls. Some structure mods keep their chests elsewhere, and
-those are covered too: Moog's structure mods, Sunken Spires, Luki's Crazy Chambers, ShellBound for Airship, Structory
-and Kings & Monsters. See [Extra loot](/features/loot#which-chests-count).
+Any mod's chests, barrels and decorated pots get chest luck when a player opens or breaks them, whatever the mod calls
+the loot table: Luki's Grand Capitals, Jaki's villages, Dwarf's Tyranny, Villages & Pillages, Supplementaries'
+galleons and the rest. A few that hand out chest loot in other ways are covered by name: Moog's structure mods, Sunken
+Spires, Luki's Crazy Chambers, ShellBound for Airship, Structory and Kings & Monsters. See
+[Extra loot](/features/loot#which-chests-count).
 
 ## Archaeology mods
 
