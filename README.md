@@ -39,6 +39,7 @@ A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and 
 
 MIT, like the mod. See [LICENSE](LICENSE).
 
-The clover icon (`static/icon.png`, `static/icon32.png`) is `clover-fill` from
-[Keyline Icons](https://github.com/keyline-icons/keyline-icons), MIT License, recoloured with a green gradient. Its
-notice is in [LICENSE-keyline-icons.txt](LICENSE-keyline-icons.txt).
+The clover icon (`static/icon.png`, `static/icon32.png`) is the four leaf clover from
+[Twemoji](https://github.com/jdecked/twemoji) by Twitter, Inc and other contributors, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shown as is on a black square. The licence text is in
+[LICENSE-twemoji-graphics.txt](LICENSE-twemoji-graphics.txt).

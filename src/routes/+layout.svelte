@@ -80,6 +80,6 @@
 
 <footer class="site-footer">
 	Better Luck is made by AlphaSucks, based on Useful Luck by azukaar. MIT licensed. Clover icon from
-	<a href="https://github.com/keyline-icons/keyline-icons" target="_blank" rel="noopener">Keyline Icons</a> (MIT). The other mods named here belong to
+	<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> by Twitter, Inc and other contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). The other mods named here belong to
 	their authors.
 </footer>
