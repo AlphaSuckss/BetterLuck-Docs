@@ -200,7 +200,7 @@ Locks Reforged compat. Only does anything when Locks Reforged is installed.
 
 ### `[minevegas]`
 
-MineVegas Casino compat. Only does anything when MineVegas Casino is installed. In a solo game the player who starts it is the one whose luck counts. In a group round everyone's luck counts: see groupRounds.
+MineVegas Casino compat. Only does anything when MineVegas Casino is installed. Luck leans each game toward the player: outcomes that are good for them become more likely than outcomes that aren't. A win, a winning pocket or duck, or a card that helps their hand more than an average card would. In a solo game the player who starts it is the one whose luck counts. In a group round everyone's luck counts: see groupRounds. Card games need MineVegas 1.1; the other games work with 1.0 too.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
@@ -213,22 +213,20 @@ MineVegas Casino compat. Only does anything when MineVegas Casino is installed. 
 | `blackjack` | `true` |  | Luck at blackjack. |
 | `baccarat` | `true` |  | Luck at baccarat. |
 | `poker` | `true` |  | Luck at poker. |
-| `winChancePerLuck` | `1.0` | 0.0 to 100.0 | Roulette, slots, wheel, plinko and duck derby: win chance added per luck point, in percentage points. |
-| `winChanceMax` | `10.0` | 0.0 to 100.0 | Most win chance luck can add (or take away with bad luck), in percentage points. |
-| `applyToUnsetOdds` | `true` |  | Machines with no win chance set by the server play pure random. If true, luck still applies there: the game then uses its natural odds plus the luck bonus. If false, luck only works where odds are set. |
-| `cardBiasPerLuck` | `4.0` | 0.0 to 100.0 | Blackjack, baccarat and poker: how much the deal favours the player per luck point (MineVegas's own bias scale, -100 to 100). Group rounds use the same numbers for each player. |
-| `cardBiasMax` | `30.0` | 0.0 to 100.0 | Most bias luck can add or take away. |
-| `groupRounds` | `true` |  | Luck also counts in group rounds (blackjack, baccarat and poker at a shared table, group roulette and group duck races). Each player's luck gives the same bias as cardBiasPerLuck/cardBiasMax: a card or result may be drawn twice, keeping the one better for the players. A card dealt to one player's hand uses only their luck; a shared card or result weighs everyone's luck, so players backing different outcomes pull against each other. Group roulette and group races follow applyToUnsetOdds, since they always play at natural odds. |
+| `leanPerLuck` | `0.1` | 0.0 to 10.0 | How much each luck point leans the game. 0.1 means each point makes good outcomes 10% more likely compared with the rest, so at luck 10 they're twice as likely. |
+| `leanMax` | `2.0` | 1.0 to 10.0 | The most lean: 2.0 means good outcomes are at most twice as likely. Bad luck leans the other way, down to half as likely at 2.0. |
+| `applyToUnsetOdds` | `true` |  | Machines with no win chance set by the server play pure random. If true, luck still applies there: the game's natural odds get the lean. If false, luck only works where odds are set. Group roulette and group duck races always play at natural odds, so they follow this too. |
+| `groupRounds` | `true` |  | Luck also counts in group rounds (blackjack, baccarat and poker at a shared table, group roulette and group duck races), with the same lean for each player. A card dealt to one player's hand leans by their luck; a shared card or result leans by everyone's, so players backing different outcomes pull against each other. |
 
 ### `[holdem]`
 
-Texas Hold'em from Everflame Core (played on MineVegas poker tables). Only does anything when Everflame Core is installed. Players play against each other, so only luck above the lowest luck at the table counts: for that luck, a player's two hole cards may be dealt twice, keeping the stronger pair. The flop, turn and river stay random.
+Texas Hold'em from Everflame Core (played on MineVegas poker tables). Only does anything when Everflame Core is installed. Players play against each other, so only luck above the lowest luck among the players in the hand counts. It leans the deal: stronger starting pairs are more likely, and each flop, turn and river card that would put the player ahead of everyone else is more likely.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
-| `secondDealPerLuck` | `0.03` | 0.0 to 1.0 | Chance of a second deal per luck point above the lowest at the table (0.03 = 3%). |
-| `secondDealMax` | `0.3` | 0.0 to 1.0 | Highest chance of a second deal (0.3 = 30%). |
+| `leanPerLuck` | `0.1` | 0.0 to 10.0 | Lean per luck point above the lowest in the hand. 0.1 means twice as likely at 10 above. |
+| `leanMax` | `2.0` | 1.0 to 10.0 | The most lean: 2.0 means the best starting pairs and the cards that put you ahead are at most twice as likely. |
 
 ### `[enchanting]`
 

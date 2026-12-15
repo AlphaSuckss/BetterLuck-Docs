@@ -21,7 +21,7 @@ show every slot, then put the Rabbit's Foot in the charm slot.
 
 ## Does luck count in a group game at the casino?
 
-Yes. In a MineVegas group round each player's luck counts for their own cards, and shared cards and results weigh
+Yes. In a MineVegas group round each player's luck leans their own cards, and shared cards and results lean by
 everyone's luck. See [MineVegas Casino](/compat/minevegas-casino#group-rounds). `[minevegas]` `groupRounds = false`
 leaves group rounds as MineVegas deals them.
 
