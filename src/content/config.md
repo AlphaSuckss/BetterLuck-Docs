@@ -36,7 +36,7 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether`, `villageroverhaul` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether`, `villageroverhaul`, `everflamecore` |
 | `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount`, `containers` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
@@ -200,7 +200,7 @@ Locks Reforged compat. Only does anything when Locks Reforged is installed.
 
 ### `[minevegas]`
 
-MineVegas Casino compat. Only does anything when MineVegas Casino is installed. The player who starts a game is the one whose luck counts.
+MineVegas Casino compat. Only does anything when MineVegas Casino is installed. In a solo game the player who starts it is the one whose luck counts. In a group round everyone's luck counts: see groupRounds.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
@@ -216,8 +216,19 @@ MineVegas Casino compat. Only does anything when MineVegas Casino is installed. 
 | `winChancePerLuck` | `1.0` | 0.0 to 100.0 | Roulette, slots, wheel, plinko and duck derby: win chance added per luck point, in percentage points. |
 | `winChanceMax` | `10.0` | 0.0 to 100.0 | Most win chance luck can add (or take away with bad luck), in percentage points. |
 | `applyToUnsetOdds` | `true` |  | Machines with no win chance set by the server play pure random. If true, luck still applies there: the game then uses its natural odds plus the luck bonus. If false, luck only works where odds are set. |
-| `cardBiasPerLuck` | `4.0` | 0.0 to 100.0 | Blackjack, baccarat and poker: how much the deal favours the player per luck point (MineVegas's own bias scale, -100 to 100). Only solo rounds; a group round shares one deal. |
+| `cardBiasPerLuck` | `4.0` | 0.0 to 100.0 | Blackjack, baccarat and poker: how much the deal favours the player per luck point (MineVegas's own bias scale, -100 to 100). Group rounds use the same numbers for each player. |
 | `cardBiasMax` | `30.0` | 0.0 to 100.0 | Most bias luck can add or take away. |
+| `groupRounds` | `true` |  | Luck also counts in group rounds (blackjack, baccarat and poker at a shared table, group roulette and group duck races). Each player's luck gives the same bias as cardBiasPerLuck/cardBiasMax: a card or result may be drawn twice, keeping the one better for the players. A card dealt to one player's hand uses only their luck; a shared card or result weighs everyone's luck, so players backing different outcomes pull against each other. Group roulette and group races follow applyToUnsetOdds, since they always play at natural odds. |
+
+### `[holdem]`
+
+Texas Hold'em from Everflame Core (played on MineVegas poker tables). Only does anything when Everflame Core is installed. Players play against each other, so only luck above the lowest luck at the table counts: for that luck, a player's two hole cards may be dealt twice, keeping the stronger pair. The flop, turn and river stay random.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `secondDealPerLuck` | `0.03` | 0.0 to 1.0 | Chance of a second deal per luck point above the lowest at the table (0.03 = 3%). |
+| `secondDealMax` | `0.3` | 0.0 to 1.0 | Highest chance of a second deal (0.3 = 30%). |
 
 ### `[enchanting]`
 

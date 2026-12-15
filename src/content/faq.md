@@ -19,10 +19,11 @@ server instead; it's picked up while the server runs.
 Accessories hides slots it thinks nothing uses. Press the eye button at the top right of the accessories screen to
 show every slot, then put the Rabbit's Foot in the charm slot.
 
-## Luck doesn't change a group game at the casino
+## Does luck count in a group game at the casino?
 
-In MineVegas, a group round gives everyone at the table the same result, so there isn't one player whose luck could
-count. Luck counts in solo rounds.
+Yes. In a MineVegas group round each player's luck counts for their own cards, and shared cards and results weigh
+everyone's luck. See [MineVegas Casino](/compat/minevegas-casino#group-rounds). `[minevegas]` `groupRounds = false`
+leaves group rounds as MineVegas deals them.
 
 ## Why doesn't luck make Bountiful bounties rarer?
 

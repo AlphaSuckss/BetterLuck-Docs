@@ -44,5 +44,7 @@ nothing at all.
 ## Whose luck counts
 
 - **Loot:** the player who killed the mob, mined the block, opened the chest or cast the line.
-- **Casino games:** the player who starts a solo game.
+- **Casino games:** the player who starts a solo game. In a group round, everyone's; see
+  [MineVegas Casino](/compat/minevegas-casino#group-rounds).
+- **Texas Hold'em:** each player's luck above the lowest at the table; see [Everflame Core](/compat/everflame-core).
 - **Everything else:** the player doing it: the one forging, picking, enchanting, cutting or cashing in.

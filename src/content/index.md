@@ -30,8 +30,8 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
   [Curios and Accessories](/compat/curios-and-accessories),
   [Kingdoms: Villager Retaliation](/compat/villager-retaliation),
   [Iron's Spells 'n Spellbooks](/compat/irons-spellbooks), [Relics](/compat/relics),
-  [Tensura: Reincarnated](/compat/tensura), [Ice and Fire](/compat/ice-and-fire), [Ex Deorum](/compat/ex-deorum) and
-  [The Aether](/compat/the-aether). It also
+  [Tensura: Reincarnated](/compat/tensura), [Ice and Fire](/compat/ice-and-fire), [Ex Deorum](/compat/ex-deorum),
+  [The Aether](/compat/the-aether) and [Everflame Core](/compat/everflame-core). It also
   [works with](/compat/works-with) Apotheosis, Lootr, Artifacts, Ars Nouveau, L_Ender's Cataclysm, The Twilight Forest,
   The Frozen Dominion, Villager Overhaul, the fishing mods, archaeology mods and any structure mod's chests.
 
