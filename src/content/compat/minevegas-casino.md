@@ -16,12 +16,16 @@ down to half as likely at luck -10.
 |---|---|---|---|---|
 | Roulette (red or black) | winning pockets | 48.6% | 65.4% | 32.1% |
 | Duck derby | your duck | 25% | 40% | 14.3% |
-| Slot machine, fortune wheel, plinko | winning outcomes | their own odds | winning outcomes twice as likely | half as likely |
+| Slot machine | winning spins | 27.3% | 42.9% | 15.8% |
+| Fortune wheel | winning segments | 43.8% | 60.9% | 28.0% |
+| Plinko | winning pockets | 28.9% | 44.8% | 16.9% |
 | Blackjack (hit below 17) | cards that help you | win 42% | win 68% | win 19% |
 | Baccarat (betting on the player hand) | cards that help your bet | win 44% | win 66% | win 26% |
 | Poker (Casino Hold'em, always calling) | cards that help you | win 54% | win 76% | win 29% |
 
-The card game numbers come from 10,000 to 20,000 test rounds each.
+For the slot machine, fortune wheel and plinko, a win is a result that pays more than the bet, at the machine's
+natural odds; if the server sets a win chance, the lean starts from that instead. The card game numbers come from
+10,000 to 20,000 test rounds each.
 
 ## Roulette, slot machine, fortune wheel, plinko and duck derby
 
