@@ -16,8 +16,8 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
 
 ## What luck does
 
-- **More loot.** Chests, mob drops, Fortune ore drops, trial spawner rewards and, if you turn it on, fishing get
-  extra rolls of their loot table. See [Extra loot](/features/loot).
+- **More loot.** Chests, mob drops, Fortune ore drops, trial spawner rewards, piglin bartering, loot boxes, loot pots and, if you turn it on,
+  fishing get extra rolls of their loot table. See [Extra loot](/features/loot).
 - **Bonus archaeology finds.** Brushing may turn up a second find. See [Archaeology](/features/archaeology).
 - **Better enchanting.** At the enchanting table, luck may raise one of the new enchantments by a level. See
   [Enchanting table](/features/enchanting).
@@ -31,11 +31,13 @@ Better Luck is based on [Useful Luck](https://www.curseforge.com/minecraft/mc-mo
   [Kingdoms: Villager Retaliation](/compat/villager-retaliation),
   [Iron's Spells 'n Spellbooks](/compat/irons-spellbooks), [Relics](/compat/relics),
   [Tensura: Reincarnated](/compat/tensura), [Ice and Fire](/compat/ice-and-fire), [Ex Deorum](/compat/ex-deorum),
-  [The Aether](/compat/the-aether) and [Everflame Core](/compat/everflame-core). It also
+  [The Aether](/compat/the-aether), [Everflame Core](/compat/everflame-core), [Re-Cased](/compat/re-cased),
+  [Apothic Attributes](/compat/apothic-attributes) and [a dozen more](/compat/more-mods), from Arkane Domains' boss relics
+  to [taming pets](/compat/more-mods#taming) in 12 mods. It also
   [works with](/compat/works-with) Apotheosis, Lootr, Artifacts, Ars Nouveau, L_Ender's Cataclysm, The Twilight Forest,
-  The Frozen Dominion, Villager Overhaul, the fishing mods, archaeology mods and any structure mod's chests.
+  The Frozen Dominion, Echoes of Horizon, Alex's Caves, Treasure Balloons, Villager Overhaul, the fishing mods, archaeology mods and any structure mod's chests.
 
-Bad luck works against you in the mod features. It never takes loot away. See [How luck works](/how-luck-works).
+Bad luck works against you in the mod features. It never takes away chest, mob or other loot table drops. See [How luck works](/how-luck-works).
 
 ## Requirements
 

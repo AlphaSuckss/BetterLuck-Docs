@@ -1,6 +1,6 @@
 ---
 title: "Kingdoms: Villager Retaliation"
-description: "Luck in Kingdoms: Villager Retaliation: quest rewards."
+description: "Luck in Kingdoms: Villager Retaliation: quest rewards, gifts and skill trades."
 order: 8
 ---
 [Kingdoms: Villager Retaliation](https://www.curseforge.com/minecraft/mc-mods/villager-retaliation) rolls
@@ -17,6 +17,19 @@ out directly, without a loot table, aren't affected.
 Villagers' own drops (from its profession tables) count as mob drops, so they get the mob drop extra rolls when a
 player kills them.
 
-The settings are in `[loot.quests]` in the [config](/config). No Better Luck setting is needed to turn it on.
-`villagerretaliation = false` in `betterluck-startup.toml` removes the small hook that finds the rewards written
-inside quest files.
+## Gifts
+
+Villagers who think highly of you give you a gift once a day. Luck makes it bigger: 5% more per luck, up to 50%. Part of an
+item counts as the chance of a whole one. Single items, like a shield or a sword, stay single. Bad luck does nothing here.
+
+## Rare skill trades
+
+The mod has a skill trade overhaul with rare trades, which is off by default (`enableSkillTradeOverhaul` in its own config).
+With it on, each rare trade may get another try when a villager or wandering trader works out new trades: 5% per luck, up
+to 50%. Bad luck can take a rare trade away again. The luck of whoever is trading counts, or else of the nearest player
+within 16 blocks.
+
+## Settings
+
+Quest rewards are in `[loot.quests]` in the [config](/config), gifts and trades in `[villagerRetaliation]`.
+`villagerretaliation = false` in `betterluck-startup.toml` removes all of Better Luck's hooks from the mod.

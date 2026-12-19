@@ -36,12 +36,12 @@ example because another mod's update clashes with it, use `config/betterluck-sta
 
 | Section | Switches |
 |---|---|
-| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether`, `villageroverhaul`, `everflamecore` |
-| `[features]` | `archaeology`, `trialSpawners`, `enchantingTable`, `villagerDiscount`, `containers` |
+| `[compat]` | `overgeared`, `locks`, `minevegas`, `cobblemon`, `farmersdelight`, `bountiful`, `curios`, `accessories`, `lootr`, `villagerretaliation`, `ironsspellbooks`, `relics`, `tensura`, `iceandfire`, `exdeorum`, `aether`, `villageroverhaul`, `everflamecore`, `recased`, `aquaculture`, `treasureballoons`, `alexscaves`, `arkanedomains`, `thesift`, `wanancientbeasts`, `dwarfstyranny`, `netherexpansion`, `gatewayofdoom`, `incursions`, `frozendominion`, `ancientremnants`, `echoesofhorizon`, `apothicattributes` |
+| `[features]` | `archaeology`, `trialSpawners`, `piglinBartering`, `enchantingTable`, `villagerDiscount`, `containers`, `petTaming` |
 
 Turning one off there means Better Luck never hooks into it. It's read once when the game starts, so restart after
-changing it. On a server, change it on the server; the Overgeared forging-zone hook runs on each player's game, so
-players turn `overgeared` off in their own file for that.
+changing it. On a server, change it on the server. Overgeared's forging zone and Re-Cased's reel run on each player's
+game, so players turn `overgeared` or `recased` off in their own file for those.
 
 ## Server settings
 
@@ -91,7 +91,7 @@ Mob drops when a player gets the kill.
 | `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
 | `rollChance` | `0.1` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `10` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
-| `bossUnstackables` | `false` |  | Let extra rolls on boss kills (mobs in the c:bosses tag) add unstackable items: weapons, trophies, eggs, music discs. Off by default so a boss's one-of-a-kind drop can't be doubled; stackable drops like ingots and materials still get extra. |
+| `bossUniqueLimit` | `2` | 1 to 64 | Most copies of each unstackable item (weapons, trophies, eggs, music discs) a boss can drop from one kill, counting what it drops by itself. 1 means luck never adds a second one. Stackable drops like ingots and materials aren't limited. Bosses are the mobs in the c:bosses and betterluck:bosses tags. |
 
 ### `[loot.fortune]`
 
@@ -140,6 +140,42 @@ Rewards a trial spawner throws out when you beat it, in vanilla trial chambers o
 | `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
 | `rollChance` | `0.5` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
 | `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.bartering]`
+
+Bartering with piglins and Alex's Caves' Deep Ones, with the luck of whoever paid. Gold from dispensers and hoppers barters as usual.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.1` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.boxes]`
+
+Loot boxes you open by hand and treasure balloons: Aquaculture's box, lockbox, treasure chest and fished-up Neptune's Bounty, and the Treasure Balloons mod.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.5` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `8` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
+
+### `[loot.pots]`
+
+Modded pots a player breaks for the loot inside: Supplementaries urns, Better Archeology's loot vases and The Beyond's amphoras. Never with Silk Touch. Vanilla decorated pots use the chests settings.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Give extra loot rolls here at all. |
+| `luckPerStep` | `2` | 1 to 1000 | Luck points needed for each step of extra rolls (after the luck offset). |
+| `rollsPerStep` | `1` | 0 to 1000 | Extra rolls of the loot table gained per step. |
+| `rollChance` | `0.5` | 0.0 to 1.0 | Chance (0-1) that each extra roll actually happens. |
+| `saturation` | `4` | 0 to 1000 | Above this many stacks, duplicate unstackable items start being thinned out so one item cannot fill the whole container. 0 turns the thinning off. |
 
 ### `[loot.enchantUpgrade]`
 
@@ -414,11 +450,172 @@ The Aether compat. Only does anything when The Aether is installed. Its dungeon 
 
 ### `[frozenDominion]`
 
-The Frozen Dominion compat. Only does anything when it is installed. Extra rolls never add the citadel's keys (they open its gates, chambers and Chained Coffers one at a time), and extra rolls on its bosses and other citadel mobs never add unstackable items, as with any boss.
+The Frozen Dominion compat. Only does anything when it is installed. Extra rolls never add the citadel's keys (they open its gates, chambers and Chained Coffers one at a time), and extra rolls on its bosses and other citadel mobs keep to bossUniqueLimit, as with any boss.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
 | `enabled` | `true` |  | Turn this section on or off. |
+| `weddingWell` | `true` |  | The Wedding Well: luck may draw your prize twice and keep the rarer one (bad luck keeps the commoner one). Each prize still comes only once. |
+| `wellPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of the second draw. |
+| `wellMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+| `everfrostArmour` | `true` |  | Everfrost armour drops from Frostbound Sentinels more often. |
+| `everfrostPerLuck` | `0.1` | 0.0 to 10.0 | How much more likely it gets per luck point (0.1 = 10% more likely). |
+| `everfrostMax` | `1.0` | 0.0 to 10.0 | Most luck can add (1.0 = twice as likely). |
+
+### `[echoesOfHorizon]`
+
+The Echoes of Horizon compat. Only does anything when it is installed. Karkinos, Heracorn and The Burning One count as bosses, and extra rolls never add Void Keys or boss eggs.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `crabTrap` | `true` |  | Emptying a crab trap brings up a Triton more often. |
+| `tritonPerLuck` | `0.1` | 0.0 to 1.0 | Chance per luck point of another try at the Triton. |
+| `tritonMax` | `1.0` | 0.0 to 1.0 | Highest chance (1.0 = always another try, so about twice as many Tritons). |
+
+### `[recased]`
+
+The Re-Cased compat. Only does anything when Re-Cased is installed. Each item on a loot case's reel may be rolled twice, keeping the rarer one (bad luck keeps the commoner one).
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `reelPerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of the second roll. |
+| `reelMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+
+### `[arkaneDomains]`
+
+Arkane Domains compat. Only does anything when it is installed. Its bosses and jars roll each drop by a set chance; luck makes each one likelier but never adds a second copy.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `bossRelics` | `true` |  | The Cursed Pharaoh, Dark Shaman, Savage Druid and Warlock, when a player gets the kill. |
+| `jars` | `true` |  | Ancient jars, seed jars and ancient amphoras you break. |
+| `dropPerLuck` | `0.05` | 0.0 to 10.0 | How much more likely each drop gets per luck point (0.05 = 5% more likely). |
+| `dropMax` | `0.5` | 0.0 to 10.0 | Most luck can add (0.5 = half again as likely). |
+
+### `[theSift]`
+
+The Sift compat. Only does anything when it is installed. Bartering with a Singer for a Soul Block can give extra rewards, with the same odds as piglins ([loot.bartering]).
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+
+### `[wanAncientBeasts]`
+
+Wan's Ancient Beasts compat. Only does anything when it is installed. Brushing suspicious ice can turn up a second find, with the [archaeology] odds.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+
+### `[dwarfsTyranny]`
+
+Dwarf's Tyranny compat. Only does anything when it is installed. Cracking a Resonant Geode gives an epic gem 10% of the time and a rare one 30%; luck makes both likelier.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `gemPerLuck` | `0.05` | 0.0 to 10.0 | How much more likely the better gems get per luck point (0.05 = 5% more likely). |
+| `gemMax` | `0.5` | 0.0 to 10.0 | Most luck can add (0.5 = half again as likely). |
+| `gemRequests` | `true` |  | Luck also counts when you bring a dwarf the gem it asked for: a chance of a reward meant for a better gem, and an amount closer to the highest. Bad luck does the opposite. |
+| `requestPerLuck` | `0.05` | 0.0 to 1.0 | Per luck point: the chance of the better reward, and how far the amount moves (0.05 = 5%). |
+| `requestMax` | `0.5` | 0.0 to 1.0 | The most that can reach. |
+
+### `[netherExpansion]`
+
+Jaden's Nether Expansion compat. Only does anything when it is installed. Loot that appears in a Brazier Chest when you light it gets chest luck.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+
+### `[gatewayOfDoom]`
+
+Gateway of Doom compat. Only does anything when it is installed. The luck of the player who opened the gateway counts, if they are online when it pays out. Rewards stay within the limits set in the gateway's own config.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `rewardPerLuck` | `0.05` | 0.0 to 1.0 | Per luck point: how much likelier a chance reward gets, and how far each amount moves towards its highest (0.05 = 5%). For gateways that draw random rewards: the chance of one more draw. |
+| `rewardMax` | `0.5` | 0.0 to 1.0 | Highest value of each. |
+
+### `[incursions]`
+
+Incursions compat. Only does anything when it is installed. Victory loot gets extra rolls with the [loot.boxes] odds. When every player nearby gets a payout, each one uses that player's luck; a shared payout uses the luckiest player nearby.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+
+### `[ancientRemnants]`
+
+Ancient Remnants compat. Only does anything when it is installed. Mobs you fight drop Research Scraps more often (normally 1 in 500).
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `enabled` | `true` |  | Turn this section on or off. |
+| `scrapPerLuck` | `0.1` | 0.0 to 10.0 | How much more likely a scrap gets per luck point (0.1 = 10% more likely). |
+| `scrapMax` | `1.0` | 0.0 to 10.0 | Most luck can add (1.0 = twice as likely). |
+
+### `[aquaculture]`
+
+Aquaculture compat. Only does anything when it is installed. Its boxes use [loot.boxes].
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `doubleHook` | `true` |  | A rod with a double hook catches two at once more often. |
+| `doubleHookPerLuck` | `0.05` | 0.0 to 10.0 | How much more likely a double catch gets per luck point (0.05 = 5% more likely). |
+| `doubleHookMax` | `0.5` | 0.0 to 10.0 | Most luck can add (0.5 = half again as likely). |
+
+### `[villagerRetaliation]`
+
+Kingdoms: Villager Retaliation compat. Only does anything when it is installed. Its quest rewards use [loot.quests].
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `gifts` | `true` |  | Gifts from villagers who think highly of you get bigger. Single items like a shield or a sword stay single. |
+| `giftPerLuck` | `0.05` | 0.0 to 10.0 | Share added to a gift per luck point (0.05 = 5% more). |
+| `giftMax` | `0.5` | 0.0 to 10.0 | Most extra (0.5 = up to 50% more). |
+| `rareTrades` | `true` |  | Rare skill trades turn up more often when a villager or wandering trader works out new trades. The luck of whoever is trading counts, or else of the nearest player within 16 blocks. |
+| `tradePerLuck` | `0.05` | 0.0 to 1.0 | Chance per luck point of another try at each rare trade. |
+| `tradeMax` | `0.5` | 0.0 to 1.0 | Highest chance. |
+
+### `[taming]`
+
+Taming pets from other mods. Each switch only does anything when its mod is installed.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `courierOwls` | `true` |  | Courier Owls. |
+| `glitterons` | `true` |  | Glitterons (Goblin's Tyranny). |
+| `winterOwls` | `true` |  | Winter Owls (The Frozen Dominion). |
+| `echoesPets` | `true` |  | Axol Whales, Dracopouiks and Rhoats (Echoes of Horizon). |
+| `alexsCavesPets` | `true` |  | Candicorns, Raycats, Subterranodons, Tremorsauruses and Tremorzillas (Alex's Caves). |
+| `blubs` | `true` |  | Blubs (The Sift). |
+| `ancientBeasts` | `true` |  | Gliders and Soarers (Wan's Ancient Beasts). |
+| `legendaryPets` | `true` |  | Skeloraptors, Guards and Knights (Legendary Monsters). |
+| `reanimated` | `true` |  | Reanimated (Arkane Domains). |
+| `fireFoxes` | `true` |  | Fire Foxes (Mutated Items). |
+| `spiderSpirits` | `true` |  | Spider Spirits (Sweety's Archaeology). |
+| `newts` | `true` |  | Newts (The Great Outdoors). |
+| `tamingPerLuck` | `0.03` | 0.0 to 1.0 | Chance per luck point that a failed try works anyway. Bad luck makes a good try fail instead. |
+| `tamingMax` | `0.3` | 0.0 to 1.0 | Highest chance. |
+
+### `[apothicAttributes]`
+
+Apothic Attributes compat (the Apotheosis mods). Only does anything when it is installed. Luck changes the rolls themselves, so it doesn't show on the attribute screen. Bad luck takes the same amount away.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `luckyCrits` | `true` |  | Luck adds to your critical hit chance. |
+| `critChancePerLuck` | `0.01` | 0.0 to 1.0 | Critical hit chance added per luck point (0.01 = +1%). |
+| `critChanceMax` | `0.1` | 0.0 to 1.0 | Most crit chance luck can add. |
+| `luckyDodges` | `true` |  | Luck adds to your dodge chance. |
+| `dodgeChancePerLuck` | `0.005` | 0.0 to 1.0 | Dodge chance added per luck point (0.005 = +0.5%). |
+| `dodgeChanceMax` | `0.05` | 0.0 to 1.0 | Most dodge chance luck can add. |
 
 ### `[debug]`
 

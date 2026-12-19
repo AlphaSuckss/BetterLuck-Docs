@@ -36,9 +36,12 @@ With `negativeLuckPenalties` on (the default), bad luck works against you in the
 - lower engraving rarities and more curses, worse learning rolls, lower skill and summon chances and weaker Praying
   Path spirits in Tensura;
 - troll weapons, hippocampus taming, cockatrice eggs and pixie drops turning from a hit into a miss in Ice and Fire;
-- Candy Cane Sword and Pig Slayer rolls turning from a hit into a miss, and fewer Sheepuff wool, in The Aether.
+- Candy Cane Sword and Pig Slayer rolls turning from a hit into a miss, and fewer Sheepuff wool, in The Aether;
+- fewer crits and dodges with Apothic Attributes;
+- worse chances in the [smaller mod features](/compat/more-mods): rarer relics, scraps, armour, gems and Tritons, smaller
+  gateway and dwarf rewards and harder taming.
 
-Bad luck never takes loot away: below zero, loot is just normal. Turn `negativeLuckPenalties` off and bad luck does
+Bad luck never takes away loot from loot tables: below zero, chests, mobs, ores, pots and bartering give their normal loot. Turn `negativeLuckPenalties` off and bad luck does
 nothing at all.
 
 ## Whose luck counts

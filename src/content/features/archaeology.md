@@ -15,7 +15,7 @@ Bad luck does nothing here.
 
 It works with mods that add brushable blocks or archaeology loot, as long as they use the vanilla brushing code. That
 includes Better Archeology, Wan's Ancient Beasts (its archaeology enchantment still adds its own luck) and Sweety's
-Archaeology.
+Archaeology. Wan's Ancient Beasts' suspicious ice, which you chisel instead of brushing, works the same way.
 
 A bonus find is never a second copy of an unstackable find. Some structures hide a one-of-a-kind item in a block whose
 table holds only that item, such as the necklace in L_Ender's Cataclysm's Cursed Pyramid, and luck doesn't double it.

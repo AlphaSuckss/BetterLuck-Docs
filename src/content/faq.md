@@ -25,6 +25,16 @@ Yes. In a MineVegas group round each player's luck leans their own cards, and sh
 everyone's luck. See [MineVegas Casino](/compat/minevegas-casino#group-rounds). `[minevegas]` `groupRounds = false`
 leaves group rounds as MineVegas deals them.
 
+## How do I turn off lucky crits and dodges?
+
+They need [Apothic Attributes](/compat/apothic-attributes). Set `luckyCrits` and `luckyDodges` to `false` in
+`[apothicAttributes]`.
+
+## Can a boss drop the same weapon twice?
+
+With enough luck, yes, but never more than 2. `bossUniqueLimit` in `[loot.entities]` changes that, and 1 means luck never
+adds a second one. See [Bosses](/features/loot#bosses).
+
 ## Why doesn't luck make Bountiful bounties rarer?
 
 Bountiful makes bounties for the whole board before anyone looks at them, so there's no player yet. Luck works when
